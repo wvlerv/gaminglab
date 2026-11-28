@@ -33,7 +33,7 @@
   overflow: hidden;
   border: 1px solid var(--border-dark);
   border-radius: 12px;
-  background: radial-gradient(circle at center, rgb(185 232 74 / 0.1) 0, transparent 60%), var(--surface-base);
+  background: radial-gradient(circle at center, rgb(247 247 248 / 0.08) 0, transparent 60%), var(--surface-base);
 }
 /* Фото завжди вписується в рамку з відступом 40px, незалежно від пропорцій картинки */
 .mainImage {

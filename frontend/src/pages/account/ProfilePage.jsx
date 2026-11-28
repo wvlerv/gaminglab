@@ -5,6 +5,7 @@ import SelectField from '../../components/form/SelectField.jsx'
 import Button from '../../components/ui/Button.jsx'
 import Toast from '../../components/ui/Toast.jsx'
 import { useAuth } from '../../context/AuthContext.jsx'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle.js'
 import { getProfile, updateProfile, updateDeliveryPreferences, changePassword } from '../../api/auth.js'
 import { CARRIERS, CITIES, DELIVERY_METHODS, getDeliveryPoints } from '../../data/delivery.js'
 import { rules, formatPhone } from '../../utils/validation.js'
@@ -13,6 +14,7 @@ import styles from './Account.module.css'
 const carrierLabel = (value) => CARRIERS.find((c) => c.value === value)?.label ?? ''
 
 export default function ProfilePage() {
+  useDocumentTitle('My account')
   const { setUser } = useAuth()
   const [profile, setProfile] = useState(null)
   const [toast, setToast] = useState(null)

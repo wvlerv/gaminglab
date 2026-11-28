@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import Button from '../components/ui/Button.jsx'
 import ProductCard from '../components/product/ProductCard.jsx'
 import { useApi } from '../hooks/useApi.js'
+import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import { getNewArrivals } from '../api/products.js'
 import styles from './HomePage.module.css'
 
@@ -28,6 +29,7 @@ const SETUPS = [
 ]
 
 export default function HomePage() {
+  useDocumentTitle('Premium gaming gear')
   // Серверний стан: новинки приходять з бекенду (GET /api/products/new)
   const { data: newArrivals, loading, error } = useApi(getNewArrivals, [])
 

@@ -16,9 +16,11 @@ export function AuthProvider({ children }) {
     if (!getToken()) return
     authApi.getProfile()
       .then(setUser)
-      .catch(() => {
-        // токен прострочений — вважаємо користувача гостем і перезавантажуємо кошик уже як гість
-        clearToken()
+      .catch((error) => {
+        // Немає зв'язку (status 0) або збій сервера (5xx) — це не означає, що токен недійсний:
+        // токен лишаємо, тож наступного разу, коли зв'язок з'явиться, користувач увійде сам.
+        const temporary = error?.status === 0 || error?.status >= 500
+        if (!temporary) clearToken() // токен прострочений — вважаємо користувача гостем
         refreshCart().catch(() => {})
       })
       .finally(() => setChecking(false))

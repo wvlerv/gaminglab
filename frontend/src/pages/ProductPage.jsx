@@ -4,6 +4,7 @@ import Button from '../components/ui/Button.jsx'
 import ProductCard from '../components/product/ProductCard.jsx'
 import QuantityCounter from '../components/ui/QuantityCounter.jsx'
 import { useApi } from '../hooks/useApi.js'
+import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import { useCart } from '../context/CartContext.jsx'
 import { useFavourites } from '../context/FavouritesContext.jsx'
 import { getProduct, getFrequentlyBoughtTogether } from '../api/products.js'
@@ -20,12 +21,17 @@ export default function ProductPage() {
   const { data: product, loading, error } = useApi(() => getProduct(id), [id])
   const { data: related } = useApi(() => getFrequentlyBoughtTogether(id), [id])
 
+  // "Не знайдено" — лише коли сервер відповів 404 (або 400 для адреси на кшталт /product/abc).
+  // Інша помилка (немає зв'язку, збій сервера) не означає, що товару не існує, тож пишемо про це чесно.
+  const notFound = error?.status === 404 || error?.status === 400
+  useDocumentTitle(product ? product.name : error ? (notFound ? 'Product not found' : 'Could not load product') : null)
+
   if (loading && !product) return <p className={`container ${styles.message}`}>Loading product…</p>
   if (error) {
     return (
       <section className={`container ${styles.message}`}>
-        <h1>Product not found</h1>
-        <p>This product may have been removed.</p>
+        <h1>{notFound ? 'Product not found' : 'Couldn’t load this product'}</h1>
+        <p>{notFound ? 'This product may have been removed.' : 'Please check your connection and try again in a moment.'}</p>
         <Button to="/catalog">Back to catalog</Button>
       </section>
     )

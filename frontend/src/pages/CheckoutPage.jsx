@@ -6,6 +6,7 @@ import SelectField from '../components/form/SelectField.jsx'
 import OptionCards from '../components/form/OptionCards.jsx'
 import Button from '../components/ui/Button.jsx'
 import { useCart } from '../context/CartContext.jsx'
+import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import { useAuth } from '../context/AuthContext.jsx'
 import { getProfile } from '../api/auth.js'
 import { placeOrder, previewDiscount } from '../api/orders.js'
@@ -53,6 +54,7 @@ function validate(form) {
 const FIELD_ORDER = ['email', 'phone', 'carrier', 'city', 'deliveryMethod', 'deliveryPoint', 'street', 'recipientName', 'cardNumber', 'cardExpiry', 'cardCvc']
 
 export default function CheckoutPage() {
+  useDocumentTitle('Checkout')
   const { cart, refreshCart, openCart } = useCart()
   const navigate = useNavigate()
   const location = useLocation()

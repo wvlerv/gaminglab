@@ -6,12 +6,14 @@ import { useAuth } from '../context/AuthContext.jsx'
 import { useFavourites } from '../context/FavouritesContext.jsx'
 import { useCart } from '../context/CartContext.jsx'
 import { useApi } from '../hooks/useApi.js'
+import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import { getProducts } from '../api/products.js'
 import { formatPrice } from '../utils/format.js'
 import styles from './SavedPage.module.css'
 
 // "Збережене" (у PRD — розділ для складання сетапу з товарів різних брендів).
 export default function SavedPage() {
+  useDocumentTitle('Saved gear')
   const { isLoggedIn, checking } = useAuth()
   const { items, totalValue } = useFavourites()
   const { addItem, openCart } = useCart()

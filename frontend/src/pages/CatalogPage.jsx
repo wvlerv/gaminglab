@@ -6,6 +6,7 @@ import SearchNoResults from '../components/catalog/SearchNoResults.jsx'
 import SortDropdown from '../components/catalog/SortDropdown.jsx'
 import Button from '../components/ui/Button.jsx'
 import { useApi } from '../hooks/useApi.js'
+import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import { getFilters, getProducts } from '../api/products.js'
 import styles from './CatalogPage.module.css'
 
@@ -120,6 +121,7 @@ export default function CatalogPage() {
   // Spring повертає сторінку як { content, totalElements } або { content, page: { totalElements } }
   const total = page?.totalElements ?? page?.page?.totalElements ?? 0
   const title = search ? `Results for “${search}”` : current?.title ?? 'All Gear'
+  useDocumentTitle(title)
 
   // Пошук нічого не знайшов (і фільтри не звужували результат) — окрема сторінка з макету "Search No Results"
   if (search && !loading && !error && total === 0 && pills.length === 0) {

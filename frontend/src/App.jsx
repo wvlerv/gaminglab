@@ -4,6 +4,7 @@ import Layout from './components/layout/Layout.jsx'
 import HomePage from './pages/HomePage.jsx'
 import RequireAuth from './components/account/RequireAuth.jsx'
 import ScrollToTop from './components/layout/ScrollToTop.jsx'
+import RouteAnnouncer from './components/layout/RouteAnnouncer.jsx'
 
 // Розділення коду (code splitting): кожна сторінка — окремий файл, який браузер завантажує,
 // лише коли користувач на неї переходить. Головна — одразу, бо з неї зазвичай починають.
@@ -27,6 +28,8 @@ export default function App() {
     <>
     {/* Прокрутка вгору при переході — для всіх сторінок, включно з оформленням */}
     <ScrollToTop />
+    {/* Озвучує назву нової сторінки для скрінрідерів (на екрані нічого не показує) */}
+    <RouteAnnouncer />
     {/* Поки завантажується файл сторінки — показуємо коротке повідомлення */}
     <Suspense fallback={<p className="container" style={{ padding: '64px 0' }} role="status">Loading…</p>}>
     <Routes>

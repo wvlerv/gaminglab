@@ -1,5 +1,6 @@
 import { Link, NavLink, useParams } from 'react-router'
 import NotFoundPage from './NotFoundPage.jsx'
+import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import { INFO_GROUPS, INFO_PAGES, LAST_UPDATED } from '../data/infoPages.js'
 import styles from './InfoPage.module.css'
 
@@ -7,6 +8,7 @@ import styles from './InfoPage.module.css'
 export default function InfoPage() {
   const { slug } = useParams()
   const page = INFO_PAGES[slug]
+  useDocumentTitle(page ? page.title : 'Page not found')
   if (!page) return <NotFoundPage /> // невідома адреса /info/щось — показуємо 404
 
   return (

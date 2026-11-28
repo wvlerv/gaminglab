@@ -3,6 +3,7 @@ import AccountLayout from '../../components/account/AccountLayout.jsx'
 import Button from '../../components/ui/Button.jsx'
 import ConfirmDialog from '../../components/ui/ConfirmDialog.jsx'
 import { getMyOrders } from '../../api/orders.js'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle.js'
 import { assetUrl } from '../../api/client.js'
 import { formatPrice } from '../../utils/format.js'
 import { STATUS_INFO, canCancel, CARRIER_LABELS, METHOD_LABELS, PAYMENT_LABELS, formatDate, itemsCount } from '../../utils/orders.js'
@@ -17,6 +18,7 @@ const TABS = [
 ]
 
 export default function OrdersPage() {
+  useDocumentTitle('My orders')
   const [orders, setOrders] = useState(null)
   const [tab, setTab] = useState('all') // локальний стан: обрана вкладка-фільтр
   const replaceOrder = (updated) => setOrders((list) => list.map((o) => (o.orderNumber === updated.orderNumber ? updated : o)))

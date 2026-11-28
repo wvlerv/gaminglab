@@ -5,6 +5,7 @@ import TextField from '../components/form/TextField.jsx'
 import PasswordField from '../components/form/PasswordField.jsx'
 import Button from '../components/ui/Button.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
+import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import { rules } from '../utils/validation.js'
 import formStyles from '../components/form/Form.module.css'
 import styles from './AuthPages.module.css'
@@ -18,6 +19,7 @@ function validate({ email, password }) {
 }
 
 export default function LoginPage() {
+  useDocumentTitle('Log in')
   const { login, isLoggedIn } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()

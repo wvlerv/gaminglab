@@ -3,6 +3,7 @@ import { Navigate, useLocation } from 'react-router'
 import MinimalHeader from '../components/layout/MinimalHeader.jsx'
 import Button from '../components/ui/Button.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
+import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import { formatPrice } from '../utils/format.js'
 import { colorName } from '../utils/colors.js'
 import styles from './CheckoutPage.module.css'
@@ -12,6 +13,7 @@ const PAYMENT_LABELS = { CARD_ONLINE: 'Card online', PAY_ON_DELIVERY: 'Pay on de
 
 // Екран "Order confirmed!" (макет Checkout Success). Дані замовлення приходять зі сторінки оформлення через state роутера.
 export default function OrderSuccessPage() {
+  useDocumentTitle('Order confirmed')
   const { state } = useLocation()
   const { isLoggedIn } = useAuth()
   const [showDetails, setShowDetails] = useState(false)

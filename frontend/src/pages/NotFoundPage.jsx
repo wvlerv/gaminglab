@@ -1,9 +1,11 @@
 import { Link } from 'react-router'
 import Button from '../components/ui/Button.jsx'
+import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import styles from './NotFoundPage.module.css'
 
 // Сторінка 404 (макет "404 Desktop"): показується для будь-якої невідомої адреси
 export default function NotFoundPage() {
+  useDocumentTitle('Page not found')
   return (
     <div className={`container ${styles.page}`}>
       <nav aria-label="Breadcrumb" className={styles.breadcrumbs}>

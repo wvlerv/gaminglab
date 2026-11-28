@@ -5,6 +5,7 @@ import TextField from '../components/form/TextField.jsx'
 import PasswordField from '../components/form/PasswordField.jsx'
 import Button from '../components/ui/Button.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
+import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import { rules } from '../utils/validation.js'
 import formStyles from '../components/form/Form.module.css'
 import styles from './AuthPages.module.css'
@@ -29,6 +30,7 @@ export default function SignupPage() {
   const [serverErrors, setServerErrors] = useState({})
   const [sending, setSending] = useState(false)
   const [created, setCreated] = useState(null) // створений акаунт -> екран "You're in"
+  useDocumentTitle(created ? 'Account created' : 'Sign up')
 
   const errors = { ...(submitted ? validate(form) : {}), ...serverErrors }
   // Уже увійшли і не щойно зареєструвались — форма реєстрації не потрібна

@@ -4,6 +4,7 @@ import AccountLayout from '../../components/account/AccountLayout.jsx'
 import Button from '../../components/ui/Button.jsx'
 import ConfirmDialog from '../../components/ui/ConfirmDialog.jsx'
 import { getOrder } from '../../api/orders.js'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle.js'
 import { assetUrl } from '../../api/client.js'
 import { formatPrice } from '../../utils/format.js'
 import { formatPhone } from '../../utils/validation.js'
@@ -21,6 +22,7 @@ export default function OrderDetailsPage() {
   const { orderNumber } = useParams()
   const [order, setOrder] = useState(null)
   const [notFound, setNotFound] = useState(false)
+  useDocumentTitle(notFound ? 'Order not found' : `Order #${orderNumber}`)
   const actions = useOrderActions(setOrder)
 
   useEffect(() => { getOrder(orderNumber).then(setOrder).catch(() => setNotFound(true)) }, [orderNumber])
