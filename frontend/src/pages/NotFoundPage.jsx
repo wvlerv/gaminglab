@@ -14,7 +14,8 @@ export default function NotFoundPage() {
           <p className={styles.eyebrow}>404 / Out of bounds</p>
           {/* Перенос як у макеті: "Looks like / you’re" (рядок переноситься сам за шириною) / "off the map." */}
           <h1 className={styles.title}>Looks like you’re<br />off the map.</h1>
-          <p className={styles.text}>The page you’re looking for doesn’t exist or has moved.<br />Your next setup upgrade is still waiting.</p>
+          {/* Текст першого рядка різний: у десктопному макеті довший, у мобільному — коротший (CSS показує потрібний) */}
+          <p className={styles.text}><span className={styles.textLong}>The page you’re looking for doesn’t exist or has moved.</span><span className={styles.textShort}>This page doesn’t exist or has moved.</span><br />Your next setup upgrade is still waiting.</p>
           <div className={styles.actions}>
             <Button to="/catalog">Explore gear</Button>
             <Button variant="secondary" to="/">Respawn at home</Button>

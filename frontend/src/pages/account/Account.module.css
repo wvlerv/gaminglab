@@ -159,4 +159,15 @@
   .actions { flex-direction: column-reverse; } /* основна дія — зверху, як у мобільному макеті */
   .actions > * { width: 100%; }
   .info > div { grid-template-columns: 1fr; gap: 2px; }
+
+  /* Деталі замовлення (макет Order Details Mobile): картки з відступами 16 і проміжком 16, заголовок 18/30 */
+  .cardCompact { gap: 16px; padding: 16px; }
+  .cardCompact .cardTitle { font-size: 18px; line-height: 30px; }
+  /* Товар: мініатюра 96px, праворуч стовпчик — назва 18/30, "Color | Quantity" в один рядок, під ними ціна 20/32 */
+  .itemRow { grid-template-columns: 96px minmax(0, 1fr); grid-template-areas: "thumb info" "thumb price"; grid-template-rows: auto 1fr; gap: 6px 16px; align-items: start; }
+  .itemThumb { grid-area: thumb; width: 96px; height: 96px; }
+  .itemInfo { grid-area: info; gap: 8px; }
+  .itemName { font-size: 18px; line-height: 30px; }
+  .itemMeta { flex-wrap: nowrap; font-size: 14px; white-space: nowrap; }
+  .itemPrice { grid-area: price; align-self: end; font-size: 20px; line-height: 32px; }
 }

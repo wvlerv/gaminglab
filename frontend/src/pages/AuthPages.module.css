@@ -23,8 +23,17 @@
   background: var(--surface-raised);
   color: var(--icon-accent);
 }
-.successIcon .icon { font-size: 32px; }
+.successIcon :global(.icon) { font-size: 32px; } /* :global — клас .icon не з цього CSS-модуля, без нього правило не спрацьовувало */
 
-@media (max-width: 600px) {
-  .twoCols { grid-template-columns: 1fr; }
+@media (max-width: 768px) {
+  .title { font-size: 22px; line-height: 28px; } /* мобільний макет: Outfit SemiBold 22/28 */
+  /* Екран "You're in" (макет Sign Up Success Mobile): все по центру, між блоками 24px, коло 76px з галочкою 44px,
+     заголовок і текст через 12px, кнопка на всю ширину */
+  .success { align-items: center; gap: 24px; text-align: center; }
+  .successIcon { width: 76px; height: 76px; margin-bottom: 0; }
+  .successIcon :global(.icon) { font-size: 44px; }
+  :global(body[data-hide-footer]) footer { display: none; } /* у макеті екрана успіху внизу нічого немає */
+  .success .subtitle { margin-top: -12px; } /* 24px (gap) − 12px = 12px між заголовком і текстом */
 }
+/* Мобільний макет Sign Up: "First name" і "Last name" лишаються в одному ряду (по 171px, проміжок 16) */
+.twoCols > * { min-width: 0; }

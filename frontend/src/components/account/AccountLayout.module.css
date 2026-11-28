@@ -99,6 +99,8 @@
   .page:not(.compact) .head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
   .titleExtra { display: none; }
   .compact .head { margin-bottom: 24px; }
+  /* Деталі замовлення (макет): "Order #…" 22/28 ліворуч, статус праворуч в одному рядку, під ними підпис 16/24 */
+  .compact .title { flex-wrap: nowrap; justify-content: space-between; font-size: 22px; line-height: 28px; }
   .compact .sidebar { display: none; }
   .layout, .withAside { grid-template-columns: 1fr; }
   .aside { grid-column: auto; }

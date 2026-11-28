@@ -25,3 +25,29 @@
 .text { margin-top: 8px; font-size: var(--body-m-size); line-height: 20px; color: var(--text-secondary); }
 .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 24px; }
 @media (max-width: 420px) { .actions { grid-template-columns: 1fr; } }
+
+/* Мобільний макет Log Out / Cancel Order: нижня шторка на всю ширину, зверху "ручка" 40×4, відступи 8/16/40,
+   між блоками 20px; затемнення Bg/Page 70%; кнопки на всю ширину — небезпечна дія зверху, "Cancel" під нею.
+   display: flex лише для [open] — інакше закритий <dialog> став би видимим */
+@media (max-width: 600px) {
+  .dialog[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    margin: auto 0 0;
+    width: 100%;
+    max-width: 100%;
+    padding: 8px 16px 40px;
+    border-width: 1px 0 0;
+    border-radius: 20px 20px 0 0;
+  }
+  .dialog::before { content: ''; width: 40px; height: 4px; margin-bottom: 4px; border-radius: 2px; background: var(--border-default); }
+  .dialog::backdrop { background: rgb(23 23 27 / 0.7); }
+  .icon { margin-bottom: 0; }
+  .icon :global(.icon) { font-size: 28px; }
+  .title { font-size: 22px; line-height: 28px; }
+  .text { margin-top: -12px; } /* 20px (gap) − 12px = 8px між заголовком і описом */
+  .actions { display: flex; flex-direction: column-reverse; width: 100%; margin-top: 0; gap: 12px; } /* у DOM "Cancel" першим (фокус), на екрані — знизу */
+  .actions > * { min-height: 52px; }
+}

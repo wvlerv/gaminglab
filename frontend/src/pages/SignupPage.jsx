@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, Navigate, useLocation } from 'react-router'
 import AuthLayout from '../components/auth/AuthLayout.jsx'
 import TextField from '../components/form/TextField.jsx'
@@ -33,6 +33,13 @@ export default function SignupPage() {
   const errors = { ...(submitted ? validate(form) : {}), ...serverErrors }
   // Уже увійшли і не щойно зареєструвались — форма реєстрації не потрібна
   const alreadyLoggedIn = isLoggedIn && !created && !sending
+
+  // Екран "You're in" у мобільному макеті без футера: на час показу ставимо ознаку на body (стиль — в AuthPages.module.css)
+  useEffect(() => {
+    if (!created) return undefined
+    document.body.dataset.hideFooter = 'true'
+    return () => { delete document.body.dataset.hideFooter }
+  }, [created])
   const set = (field) => (event) => {
     setForm({ ...form, [field]: field === 'acceptedTerms' ? event.target.checked : event.target.value })
     if (serverErrors[field]) setServerErrors({}) // користувач виправляє — прибираємо помилку сервера

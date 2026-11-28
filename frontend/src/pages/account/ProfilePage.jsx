@@ -45,7 +45,6 @@ function PersonalForm({ profile, onSaved }) {
     lastName: form.lastName.trim() ? '' : 'Please enter your last name.',
     phone: form.phone.trim() ? rules.phone(form.phone) : '',
   }).filter(([, m]) => m)) : {}
-  const changed = JSON.stringify(form) !== JSON.stringify(initial)
 
   async function handleSubmit(event) {
     event.preventDefault()
@@ -74,8 +73,8 @@ function PersonalForm({ profile, onSaved }) {
         <TextField id="profilePhone" label="Phone" type="tel" autoComplete="tel" placeholder="+380 67 123 45 67" value={form.phone} onChange={(e) => setForm({ ...form, phone: formatPhone(e.target.value) })} error={errors.phone} />
       </div>
       <div className={styles.actions}>
-        <Button variant="secondary" onClick={() => { setForm(initial); setSubmitted(false) }} disabled={!changed}>Cancel</Button>
-        <Button type="submit" disabled={!changed}>Save changes</Button>
+        <Button variant="secondary" onClick={() => { setForm(initial); setSubmitted(false) }}>Cancel</Button>
+        <Button type="submit">Save changes</Button>
       </div>
     </form>
   )

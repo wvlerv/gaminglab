@@ -7,9 +7,9 @@ import styles from './AccountLayout.module.css'
 // Каркас кабінету: хлібні крихти, заголовок, бокове меню (Profile / My orders / Log out) і вміст праворуч.
 // Пропси: crumbs — [{ to, label }]; title / subtitle; children — вміст розділу.
 // Мобільний макет: замість хлібних крихт — панель "← My account" (або "← Order details");
-// mobileBar = { to, label, backLabel }; compact — на телефоні ховаємо блок користувача (сторінка замовлення).
+// mobileBar = { to, label, backLabel }; mobileLogout — кнопка "Log out" внизу на телефоні; compact — на телефоні ховаємо блок користувача (сторінка замовлення).
 const DEFAULT_BAR = { to: '/', label: 'My account', backLabel: 'Back to home' }
-export default function AccountLayout({ crumbs, title, subtitle, titleExtra, children, aside, mobileBar = DEFAULT_BAR, compact = false }) {
+export default function AccountLayout({ crumbs, title, subtitle, titleExtra, children, aside, mobileBar = DEFAULT_BAR, compact = false, mobileLogout = true }) {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
   const [confirmLogout, setConfirmLogout] = useState(false)
@@ -80,8 +80,8 @@ export default function AccountLayout({ crumbs, title, subtitle, titleExtra, chi
         {aside && <div className={styles.aside}>{aside}</div>}
       </div>
 
-      {/* У мобільному макеті "Log out" — окрема кнопка внизу сторінки */}
-      {!compact && (
+      {/* У мобільному макеті "Log out" — окрема кнопка внизу сторінки профілю (на "My orders" її немає: mobileLogout={false}) */}
+      {!compact && mobileLogout && (
         <button type="button" className={styles.logoutBottom} onClick={() => setConfirmLogout(true)}>
           <span className="icon" aria-hidden="true">logout</span>Log out
         </button>

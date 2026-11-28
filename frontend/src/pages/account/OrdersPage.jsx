@@ -28,7 +28,7 @@ export default function OrdersPage() {
   const visible = (orders ?? []).filter((o) => tab === 'all' || STATUS_INFO[o.status]?.group === tab)
 
   return (
-    <AccountLayout crumbs={[{ to: '/account', label: 'Account' }, { label: 'My orders' }]} title="My orders" subtitle="Track deliveries, view order details and buy again.">
+    <AccountLayout crumbs={[{ to: '/account', label: 'Account' }, { label: 'My orders' }]} title="My orders" subtitle="Track deliveries, view order details and buy again." mobileLogout={false}>
       {/* Фільтри — група кнопок-перемикачів: aria-pressed повідомляє скрінрідеру, який фільтр увімкнено */}
       <div role="group" aria-label="Filter orders" className={styles.tabs}>
         {TABS.map((t) => (
