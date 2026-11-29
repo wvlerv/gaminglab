@@ -1,0 +1,39 @@
+/* Макет Login / Sign Up: між блоками форми (заголовок, помилка, поля, кнопка, рядок "Already have…") — 32px,
+   між полями всередині — 20px, між назвою й підзаголовком — 12px */
+.form { display: flex; flex-direction: column; gap: 32px; }
+.fields { display: flex; flex-direction: column; gap: 20px; }
+.title { font-size: var(--h2-size); line-height: var(--h2-line); }
+.subtitle { margin-top: 12px; color: var(--text-secondary); }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.twoCols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.link { font-size: var(--body-m-size); font-weight: 500; color: var(--text-accent); }
+.link:hover { text-decoration: underline; }
+.submit { width: 100%; min-height: 52px; } /* у макеті кнопка 486×52 */
+.switch { text-align: center; font-size: var(--body-m-size); color: var(--text-secondary); }
+
+/* Екран "You're in": іконка в колі, заголовок, текст, кнопка */
+.success { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.successIcon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: var(--surface-raised);
+  color: var(--icon-accent);
+}
+.successIcon :global(.icon) { font-size: 32px; } /* :global — клас .icon не з цього CSS-модуля, без нього правило не спрацьовувало */
+
+@media (max-width: 768px) {
+  .title { font-size: 22px; line-height: 28px; } /* мобільний макет: Outfit SemiBold 22/28 */
+  /* Екран "You're in" (макет Sign Up Success Mobile): все по центру, між блоками 24px, коло 76px з галочкою 44px,
+     заголовок і текст через 12px, кнопка на всю ширину */
+  .success { align-items: center; gap: 24px; text-align: center; }
+  .successIcon { width: 76px; height: 76px; margin-bottom: 0; }
+  .successIcon :global(.icon) { font-size: 44px; }
+  :global(body[data-hide-footer]) footer { display: none; } /* у макеті екрана успіху внизу нічого немає */
+  .success .subtitle { margin-top: -12px; } /* 24px (gap) − 12px = 12px між заголовком і текстом */
+}
+/* Мобільний макет Sign Up: "First name" і "Last name" лишаються в одному ряду (по 171px, проміжок 16) */
+.twoCols > * { min-width: 0; }

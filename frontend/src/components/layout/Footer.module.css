@@ -1,0 +1,150 @@
+/* footer PC з Figma: фон Background/Header, верхня рамка Border/Dark, відступи 40px */
+.footer {
+  margin-top: 0;
+  padding-block: 40px;
+  border-top: 1px solid var(--border-dark);
+  background: var(--bg-header);
+  color: var(--text-secondary);
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border-dark);
+}
+.logo {
+  display: block;
+  font-family: var(--font-logo);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 39px; /* блок логотипу в макеті 39px, під ним через 4px — підпис */
+  color: var(--text-primary);
+}
+.logo span { color: var(--icon-accent); }
+.tagline { font-size: var(--body-m-size); line-height: var(--body-m-line); }
+.brand .tagline { margin-top: 4px; }
+
+.columns { display: flex; gap: 64px; }
+.column { width: 100px; }
+.columnTitle {
+  margin-bottom: 12px;
+  font-size: var(--h4-size);
+  line-height: var(--h4-line);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.column ul, .socials { list-style: none; padding: 0; }
+.column li { line-height: 20px; }
+.column li + li { margin-top: 8px; }
+.column a, .soon { display: block; }
+.column a {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  line-height: 20px;
+}
+.columnToggle { display: none; }
+.column a:hover, .legal a:hover { color: var(--text-primary); }
+.soon { font-family: var(--font-heading); font-weight: 500; line-height: 20px; }
+
+.newsletter { width: 348px; }
+.newsletter .columnTitle { margin-bottom: 4px; }
+
+/* Поле підписки: 52px, радіус 16, кнопка-стрілка праворуч */
+.subscribe {
+  display: flex;
+  height: 52px;
+  margin-top: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-control);
+  border-radius: 16px;
+  background: var(--surface-glass);
+}
+.subscribe:focus-within { border-color: var(--action-primary); }
+.subscribe input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 16px;
+  border: 0;
+  background: transparent;
+}
+.subscribe input::placeholder { color: var(--text-secondary); }
+.subscribe input:focus { outline: none; }
+.subscribe button {
+  display: grid;
+  place-items: center;
+  padding: 0 16px;
+  border: 0;
+  background: var(--action-primary);
+  color: var(--text-inverse);
+}
+.subscribe button:disabled { background: var(--action-primary-disabled); color: var(--text-primary); cursor: not-allowed; }
+.subscribeInvalid { border-color: var(--status-unavailable) !important; }
+.error { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: var(--caption-size); color: var(--status-unavailable); }
+.error :global(.icon) { font-size: 16px; }
+.success { min-height: 20px; margin-top: 4px; font-size: var(--caption-size); color: var(--status-available); }
+/* Порожній рядок статусу не займає місця (елемент лишається в DOM, щоб скрінрідер озвучив повідомлення) */
+.success:empty { min-height: 0; margin-top: 0; }
+
+.socials { display: flex; gap: 24px; margin-top: 24px; }
+.socials a { display: block; opacity: 0.8; }
+.socials a:hover { opacity: 1; }
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 32px;
+  font-size: var(--body-m-size);
+  line-height: var(--body-m-line);
+}
+.legal { display: flex; align-items: center; gap: 40px; }
+/* Між Cookies і мовою в макеті 64px (40px gap + 24px) */
+.lang { display: inline-flex; align-items: center; gap: 8px; margin-left: 24px; }
+.lang :global(.icon) { font-size: 20px; line-height: 20px; } /* :global — клас .icon глобальний, не з цього CSS-модуля */
+
+@media (max-width: 1100px) {
+  .top { flex-wrap: wrap; }
+  .newsletter { width: 100%; max-width: 420px; }
+}
+/* Мобільні (макет Homepage Mobile): лого, розсилка, далі колонки-акордеони, соцмережі по центру */
+@media (max-width: 768px) {
+  .top { display: flex; flex-direction: column; gap: 0; }
+  .brand { margin-bottom: 32px; }
+  /* Блок розсилки "розчиняється" (display: contents), щоб соцмережі стали окремим рядком ПІСЛЯ колонок, як у макеті */
+  .newsletter { display: contents; }
+  .newsletter > * { order: 1; }
+  .newsletter .columnTitle { margin-bottom: 4px; }
+  /* Поле підписки — на всю ширину екрана (мінус відступи 16px), як у макеті.
+     На десктопі у .top стоїть align-items: flex-start, тому без цього форма стискається до вмісту */
+  .subscribe { align-self: stretch; width: 100%; }
+  .columns { order: 2; flex-direction: column; gap: 0; width: 100%; margin-top: 16px; }
+  .column { width: 100%; border-bottom: 1px solid var(--border-dark); }
+  .columnTitle { margin: 0; }
+  .columnLabel { display: none; }
+  .columnToggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 16px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .column ul { display: none; padding-bottom: 16px; }
+  .columnOpen ul { display: block; }
+  /* align-self: stretch — рядок соцмереж на всю ширину, інакше justify-content: center нічого не центрує */
+  .newsletter > .socials { order: 3; align-self: stretch; justify-content: center; margin-top: 24px; }
+  /* Низ футера (макет): лінія через 28px після соцмереж, ще 28px до рядка "© 2026 … / 🌐 EN" (Inter Medium 12/16) */
+  .footer { padding-block: 40px 32px; border-top: 0; } /* у мобільному макеті лінії над футером немає */
+  .top { padding-bottom: 28px; }
+  .bottom { flex-direction: row; justify-content: space-between; padding-top: 28px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--text-tertiary); }
+  .lang { gap: 6px; margin-left: 0; }
+  .lang :global(.icon) { font-size: 16px; line-height: 16px; }
+  .legal a { display: none; } /* Terms / Privacy / Cookies є в розділі Legal інформаційних сторінок */
+}

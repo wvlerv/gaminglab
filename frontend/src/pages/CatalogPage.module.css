@@ -1,0 +1,192 @@
+/* Catalog 1440px з Figma: відступи 32px, сітка 12 колонок: фільтри 3 + товари 9 */
+.page { padding-block: 32px; }
+
+.breadcrumbs {
+  font-size: var(--body-m-size);
+  line-height: var(--body-m-line);
+  color: var(--text-secondary);
+}
+.breadcrumbs a:hover { color: var(--text-primary); text-decoration: underline; }
+.breadcrumbs [aria-current] { color: var(--text-secondary); } /* у макеті вся стрічка "Home / All gear" звичайна, Text/Secondary */
+
+.heading {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  margin: 24px 0;
+}
+/* H1 тут за розміром як H2 у макеті (32/40) — головний заголовок сторінки */
+.title { font-size: var(--h2-size); line-height: var(--h2-line); }
+.count { font-size: var(--body-m-size); line-height: 20px; color: var(--text-secondary); }
+
+.layout {
+  display: grid;
+  grid-template-columns: 3fr 9fr;
+  gap: 24px;
+  align-items: start;
+  padding-bottom: 32px;
+}
+
+/* Панель фільтрів: Surface/Base, радіус 16, відступи 24, між групами 24px */
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--surface-base);
+}
+.filtersHead { display: flex; justify-content: space-between; align-items: center; }
+.filtersTitle { font-size: var(--h3-size); line-height: var(--h3-line); font-weight: 600; }
+
+.results { display: flex; flex-direction: column; gap: 24px; }
+
+.toolbar { display: flex; align-items: flex-start; gap: 24px; }
+.pills {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+}
+
+/* pill з Figma: радіус 32, рамка Border/Dark, Outfit Medium 16/20 */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid var(--border-dark);
+  border-radius: 32px;
+  background: var(--surface-base);
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--icon-primary);
+  white-space: nowrap;
+}
+button.pill:hover { border-color: var(--border-default); }
+.pill:focus-within { border-color: var(--action-primary); }
+.filtersButton { display: none; }
+.filtersBack { display: none !important; align-items: center; gap: 8px; padding: 0; border: 0; background: none; font-family: var(--font-heading); font-weight: 600; font-size: var(--h3-size); }
+.filtersFooter { display: none !important; }
+
+/* Сітка товарів: 3 в ряд, проміжок 24px */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+}
+.grid > li { display: flex; }
+.grid > li > * { flex: 1; }
+.grid[aria-busy='true'] { opacity: 0.6; }
+
+.more { align-self: center; }
+.message { color: var(--text-secondary); }
+
+/* Порожній результат */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 64px 24px;
+  border: 1px dashed var(--border-default);
+  border-radius: 16px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+.empty .icon { font-size: 48px; color: var(--text-tertiary); }
+.empty h2 { font-size: var(--h3-size); line-height: var(--h3-line); color: var(--text-primary); }
+
+/* ---------- Адаптивність ---------- */
+@media (max-width: 1100px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Планшет і мобільні (макет Catalog Mobile): кнопки Filters / Sort однакової ширини,
+   "таблетки" — стрічкою з горизонтальною прокруткою, фільтри — на весь екран */
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .toolbar { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  /* Кнопки Filters / Sort (макет "toolbar button"): 46px, відступи 12/16, радіус 12, рамка Border/Default,
+     іконка 20px + Inter Medium 14/20 через 8px */
+  .filtersButton, .sortPill {
+    display: inline-flex;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 12px 16px;
+    border-color: var(--border-default);
+    border-radius: 12px;
+    font-family: var(--font-body);
+    font-size: var(--body-m-size);
+    font-weight: 500;
+    line-height: 20px;
+  }
+  .filtersButton :global(.icon), .sortPill :global(.icon) { font-size: 20px; }
+  .pills {
+    grid-column: 1 / -1;
+    order: 3;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  /* Панель фільтрів (макет Catalog Filters Mobile) — повноекранний шар поверх сторінки:
+     фон Background/Page, відступи 16px з боків, між групами 24px; знизу місце під закріплену кнопку */
+  .filters {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    gap: 24px;
+    overflow-y: auto;
+    border-radius: 0;
+    padding: 0 16px 120px;
+    background: var(--bg-page);
+  }
+  .filtersOpen { display: flex; }
+  /* Шапка панелі закріплена зверху: 64px, фон Background/Header, без лінії знизу.
+     Ліворуч "← Filters" (стрілка 24px, між нею й текстом 12px, Outfit SemiBold 18/30), праворуч "Clear all" */
+  .filtersHead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    flex-shrink: 0;
+    min-height: 64px;
+    margin-inline: -16px;
+    padding: 12px 16px;
+    background: var(--bg-header);
+  }
+  .filtersTitle { display: flex; align-items: center; gap: 12px; font-size: 18px; line-height: 30px; }
+  .filtersBack { display: inline-flex !important; color: var(--icon-primary); }
+  .clearAll { font-size: var(--body-m-size); line-height: 20px; font-weight: 500; }
+  /* Закріплена кнопка "Show N products": фон Background/Header, лінія зверху, відступи 16 / 16 / 28 */
+  .filtersFooter {
+    display: block !important;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 16px 16px 28px;
+    border-top: 1px solid var(--border-default);
+    background: var(--bg-header);
+  }
+  .filtersFooter > * { min-height: 52px; }
+}
+
+/* Телефон: 2 компактні картки в ряд, як у макеті */
+@media (max-width: 600px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  /* Шапка сторінки (макет Catalog Mobile): відступ зверху 24px, заголовок Outfit SemiBold 22/28,
+     кількість — поруч по базовій лінії через 8px; у пошуку — під заголовком */
+  .page { padding-top: 24px; }
+  .heading { align-items: baseline; gap: 8px; margin: 16px 0 24px; }
+  .headingStacked { flex-direction: column; align-items: flex-start; }
+  .title { font-size: var(--h3-size); line-height: var(--h3-line); font-weight: 600; }
+}

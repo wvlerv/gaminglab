@@ -1,0 +1,45 @@
+/* Login / Sign Up з Figma: фото-панель (радіус 24) ліворуч, форма шириною ~470px праворуч */
+.page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px; /* макет: фото 588px + 24px + колонка форми 588px */
+  align-items: center;
+  padding-block: 40px;
+  min-height: calc(100vh - var(--header-height));
+}
+.visual {
+  position: relative;
+  align-self: stretch;
+  min-height: 600px;
+  max-height: 880px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #050605;
+}
+/* Макет "visual": фото на всю панель (Fill) + чорний градієнт знизу: 0% на 35% висоти → 75% на 75% → 95% внизу,
+   щоб білий текст підпису мав достатній контраст */
+.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(0 0 0 / 0) 35%, rgb(0 0 0 / 0.75) 75%, rgb(0 0 0 / 0.95) 100%);
+}
+.caption { position: absolute; left: 48px; right: 48px; bottom: 48px; z-index: 1; display: flex; flex-direction: column; gap: 12px; }
+.eyebrow { font-size: var(--caption-size); font-weight: 500; text-transform: uppercase; color: var(--text-accent); }
+.visualTitle { font-family: var(--font-heading); font-weight: 700; font-size: var(--h2-size); line-height: var(--h2-line); }
+.visualText { color: var(--text-secondary); }
+
+/* Форма 486px притиснута до правого краю своєї колонки (у макеті відступ ліворуч 102px) */
+.content { justify-self: end; width: 100%; max-width: 486px; }
+
+@media (max-width: 900px) {
+  /* Мобільний макет Login/Sign Up: зверху банер 168px (радіус 20) з підписом, під ним форма; відступи 24/16/56, між блоками 32 */
+  .page { display: flex; flex-direction: column; align-items: stretch; gap: 32px; min-height: 0; padding-block: 24px 56px; }
+  .visual { min-height: 0; max-height: none; height: 168px; align-self: stretch; border-radius: 20px; }
+  .photo { object-position: 50% 100%; } /* у макеті в кадрі монітор і корпус ПК, а не порожня стіна зверху */
+  .caption { left: 20px; right: 20px; bottom: 20px; gap: 6px; }
+  .visualTitle { font-size: 22px; line-height: 28px; font-weight: 600; }
+  .visualText { display: none; } /* у мобільному макеті під заголовком банера немає опису */
+  .content { justify-self: auto; max-width: none; }
+}

@@ -1,0 +1,362 @@
+/* Значення з макету Figma: шапка 64px, фон Background/Header, поля 120px (контейнер 1200px) */
+.header {
+  position: sticky; /* також точка відліку для мегаменю */
+  top: 0;
+  z-index: 100;
+  background: var(--bg-header);
+  border-bottom: 1px solid var(--surface-base);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: calc(var(--header-height) - 1px); /* 64px разом з нижньою рамкою 1px, як у макеті */
+}
+
+/* Логотип: Baloo Bhai 2, 24px, "Lab" — акцентним кольором */
+.logo {
+  font-family: var(--font-logo);
+  font-weight: 600;
+  font-size: 24px;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.logoAccent { color: var(--icon-accent); }
+
+/* Навігація: Outfit Medium 16/20, відступи між пунктами 24px */
+.nav { display: flex; align-items: center; }
+.navList { display: flex; align-items: center; gap: 24px; list-style: none; padding: 0; }
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 11px 10px;
+  border: 0;
+  background: none;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--text-primary);
+  transition: color 0.15s;
+}
+.navLink:hover,
+.navLinkActive { color: var(--text-accent); }
+/* Відкритий / поточний розділ (макет "Homepage PC Megamenu"): зелена риска 2px під пунктом.
+   padding 10px + рамка 2px = та сама висота 42px, що й у звичайного пункту (11px + 11px) */
+.navLinkActive { padding: 10px; border-bottom: 2px solid var(--icon-accent); }
+/* На десктопі в макеті пункти PC / Console / Accessories без стрілок; стрілка лишається в мобільному меню.
+   Те, що пункт відкриває мегаменю, скрінрідеру повідомляє aria-expanded */
+.chevron { display: none; font-size: 18px; }
+
+/* ---------- Мегаменю: панель на всю ширину під шапкою ---------- */
+.mega {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  background: var(--bg-header); /* без лінії знизу — панель переходить у затемнення лише тінню */
+  box-shadow: 0 24px 40px rgb(0 0 0 / 0.45);
+}
+.mega[hidden] { display: none; }
+
+/* Затемнення під мегаменю: від нижнього краю шапки до низу екрана, rgba(12,12,15,0.8) як у макеті.
+   z-index нижчий за панель (90), тож панель лишається поверх затемнення */
+.dimmer {
+  position: fixed;
+  inset: var(--header-height) 0 0 0;
+  z-index: 80;
+  background: rgb(12 12 15 / 0.8);
+}
+/* Три колонки посилань, вертикальна лінія-розділювач і промо-картка 384px; між ними 40px, відступи 32px */
+.megaInner {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1px 384px;
+  gap: 40px;
+  padding-block: 32px;
+}
+/* Вертикальна лінія між колонками і карткою (Vertical Splitter у макеті) — псевдоелемент у 4-й колонці сітки */
+.megaInner::before {
+  content: '';
+  grid-column: 4;
+  grid-row: 1;
+  align-self: stretch;
+  background: var(--border-dark);
+}
+/* Заголовок колонки — H4 (Outfit SemiBold 18/30); посилання — Navigation/Label (Outfit Medium 16/20), між ними 16px */
+.megaTitle { margin-bottom: 16px; font-family: var(--font-heading); font-weight: 600; font-size: var(--h4-size); line-height: var(--h4-line); color: var(--text-primary); }
+.megaLinks { display: flex; flex-direction: column; gap: 16px; list-style: none; padding: 0; font-family: var(--font-heading); font-weight: 500; font-size: 16px; line-height: 20px; color: var(--text-secondary); }
+.megaLinks a:hover { color: var(--text-accent); }
+.megaAll { display: none; }
+
+/* Промо-картка (category card у макеті): 384x214, радіус 12, відступи 24px, фото на весь фон
+   (cover) + затемнення Overlay/Scrim 40%. Поки фото немає — фон Surface/Raised */
+.promo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 214px;
+  padding: 24px;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: var(--surface-raised);
+  background-size: cover;
+  background-position: center;
+}
+/* Затемнення фото під текстом. У макеті — рівні 40% чорного, але наші фото світліші за макетні,
+   тому темніше зліва (де текст) і світліше справа (де товар): 70% → 50% → 30% */
+.promo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.7) 0%, rgb(0 0 0 / 0.5) 55%, rgb(0 0 0 / 0.3) 100%);
+}
+.promoTop, .promoCta { position: relative; } /* над затемненням */
+.promoTop { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.promoInfo { display: flex; flex-direction: column; gap: 8px; }
+/* Плашка: 24px, Inter Bold 14/20; зелена (Icon/Accent) або фіолетова для знижки (Status/Discount) */
+.promoBadge { padding: 2px 10px; border-radius: 6px; background: var(--icon-accent); font-size: 14px; line-height: 20px; font-weight: 700; text-transform: uppercase; color: var(--text-inverse); }
+.promoDiscount { background: var(--status-discount); color: var(--text-primary); }
+/* Назва — H3 (Outfit SemiBold 22/28), опис — Body/Large 16/24 Text/Secondary */
+.promoTitle { font-family: var(--font-heading); font-weight: 600; font-size: var(--h3-size); line-height: var(--h3-line); color: var(--text-primary); }
+.promoText { font-size: var(--body-l-size); line-height: var(--body-l-line); color: var(--text-secondary); white-space: pre-line; } /* \n у тексті з menu.js = перенос рядка, як у макеті */
+/* "Shop now" — Inter Bold 16/24 акцентний, стрілка 24px, проміжок 10px */
+.promoCta { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; line-height: 24px; color: var(--action-primary); }
+/* Підкреслюємо лише текст "Shop now", без стрілки */
+.promo:hover .promoCtaLabel { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Права частина: пошук + іконки, проміжок 32px */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+/* Іконки-кнопки: серце, кошик */
+.iconButton {
+  position: relative;
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--icon-primary);
+}
+.iconButton:hover { color: var(--icon-accent); }
+
+/* Лічильник кошика: коло 18px, акцентний фон, Inter Bold 12 */
+.badge {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 100px;
+  background: var(--icon-accent);
+  color: var(--text-inverse);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+/* Аватар: коло 40px, фон Surface/Raised */
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface-raised);
+  color: var(--icon-primary);
+}
+
+.initials { font-family: var(--font-heading); font-weight: 600; font-size: 14px; color: var(--text-accent); }
+
+.searchToggle { display: none; }
+.searchBack { display: none; } /* стрілка "назад" є лише в мобільному екрані пошуку */
+.mobileExtras { display: none; }
+.menuSearch, .columnToggle { display: none; } /* є лише в мобільному меню */
+
+.burger {
+  display: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--icon-primary);
+}
+
+/* Планшет: менше відступів */
+@media (max-width: 1200px) {
+  .actions { gap: 20px; }
+  .navList { gap: 8px; }
+  .megaInner { grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+  .megaInner::before { display: none; }
+  .promo { grid-column: 1 / -1; height: auto; min-height: 180px; }
+}
+
+/* ---------- Мобільні (макети 390px): бургер, лого, пошук, серце, кошик ---------- */
+@media (max-width: 768px) {
+  .inner { flex-wrap: wrap; height: auto; min-height: var(--header-height); padding-block: 10px; row-gap: 10px; gap: 16px; }
+  .burger { display: inline-flex; order: -1; }
+  .dimmer { display: none; } /* на телефоні меню й так на весь екран */
+  .logo { margin-right: auto; }
+  .actions { display: contents; }
+  .searchToggle { display: inline-flex; }
+  .avatar { display: none; } /* кабінет — у меню-бургері */
+
+  /* Мобільний пошук (макет Search Suggestions Mobile): екран на весь телефон поверх шапки.
+     Зверху рядок 76px: стрілка "назад" 24px + поле пошуку; підказки — нижче, на весь екран (див. SearchBox.module.css) */
+  .searchSlot { display: none; }
+  .searchSlotOpen {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--surface-base);
+  }
+  .searchBack {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 52px; /* по центру поля пошуку */
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--icon-primary);
+  }
+
+  /* Відкрите меню (макет Menu PC Mobile): у шапці лише лого й хрестик праворуч */
+  .menuOpen .burger { order: 10; }
+  .menuOpen .searchToggle, .menuOpen .searchSlot,
+  .menuOpen .actions > a, .menuOpen .actions > button { display: none; }
+
+  /* Меню — на весь екран під шапкою, з прокруткою; фон Background/Page.
+     Відступи 16 / 16 / 32, між пошуком, розділами й блоком акаунта — 24px */
+  .nav {
+    display: none;
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 95;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    padding: 16px 16px 32px;
+    overflow-y: auto;
+    background: var(--bg-page);
+  }
+  .navOpen { display: flex; }
+
+  /* "Поле" пошуку: 52px, радіус 16, рамка Border/Control, текст-підказка 16/24 Text/Secondary */
+  .menuSearch {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+    height: 52px;
+    padding: 8px 16px;
+    border: 1px solid var(--border-control);
+    border-radius: 16px;
+    background: var(--surface-glass);
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--text-secondary);
+    text-align: left;
+  }
+  .menuSearch :global(.icon) { color: var(--icon-secondary); }
+
+  /* Розділи PC / Console / Accessories: рядок 24px зверху + 16px знизу, Outfit SemiBold 22/28, стрілка 24px.
+     Лінія Border/Default під розділом; у відкритого — під його підрозділами */
+  .navList { flex-direction: column; align-items: stretch; gap: 0; }
+  .navList > li { border-bottom: 1px solid var(--border-default); }
+  .navLink, .navLinkActive {
+    justify-content: space-between;
+    width: 100%;
+    padding: 24px 0 16px;
+    border: 0;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 22px;
+    line-height: 28px;
+    color: var(--text-primary);
+  }
+  .navLink[aria-expanded='true'] { color: var(--text-accent); } /* відкритий розділ — зелена назва */
+  .chevron { display: inline-block; font-size: 24px; color: var(--icon-secondary); }
+
+  /* Підрозділи — "акордеон" під розділом: без промо-картки, між підрозділами 4px, знизу 12px */
+  .mega { position: static; box-shadow: none; background: none; }
+  .megaInner { grid-template-columns: 1fr; gap: 4px; padding: 0 0 12px; }
+  .megaInner::before { display: none; }
+  .promo, .megaAll, .megaTitle { display: none; }
+  /* Заголовок підрозділу: Outfit SemiBold 18/30, відступи 12px; відкритий — білий, закриті — Text/Secondary */
+  .columnToggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 12px 0;
+    border: 0;
+    background: none;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 30px;
+    color: var(--text-secondary);
+  }
+  .columnToggle :global(.icon) { font-size: 20px; color: var(--icon-secondary); }
+  .columnToggleOpen { color: var(--text-primary); }
+  /* Посилання: лінія ліворуч, відступ 12px, між ними 12px, Inter Regular 16/24 Text/Secondary */
+  .megaLinks {
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 0 0 4px 12px;
+    border-left: 1px solid var(--border-default);
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .megaLinksClosed { display: none; }
+
+  /* Низ меню: кнопки Log in / Create account (52px, через 12px), під ними Favorites і мова — через 24px */
+  .mobileExtras { display: flex; flex-direction: column; gap: 24px; margin-top: auto; }
+  .mobileAuth { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .mobileLogin, .mobileSignup {
+    display: grid;
+    place-items: center;
+    min-height: 52px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 20px;
+  }
+  .mobileLogin { background: var(--action-primary); color: var(--text-inverse); }
+  .mobileSignup { border: 2px solid var(--border-default); background: var(--action-secondary); }
+  .mobileAccount { display: inline-flex; align-items: center; gap: 10px; }
+  /* Favorites ліворуч, мова праворуч: Inter Medium 14/20, іконки 24 і 20px */
+  .mobileQuick { display: flex; justify-content: space-between; align-items: center; }
+  .mobileLink, .mobileLang { display: inline-flex; align-items: center; gap: 8px; font-size: var(--body-m-size); line-height: 20px; font-weight: 500; }
+  .mobileLang :global(.icon) { font-size: 20px; }
+  .mobileAccount .initials {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--surface-raised);
+  }
+}

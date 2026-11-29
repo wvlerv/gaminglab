@@ -1,0 +1,190 @@
+/* Product Card з Figma: фон Surface/Base, рамка Border/Dark, радіус 12px */
+.card {
+  container-type: inline-size; /* картка підлаштовується під СВОЮ ширину, а не ширину екрана (container query) */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border-dark);
+  border-radius: 12px;
+  background: var(--surface-base);
+  transition: border-color 0.15s;
+}
+.card:hover { border-color: var(--border-default); }
+/* Зелена рамка — лише при фокусі з клавіатури (Tab). Раніше було :focus-within: після кліку мишкою
+   по сердечку чи кошику кнопка лишалася у фокусі, і вся картка ставала зеленою */
+.card:has(:focus-visible) { border-color: var(--action-primary); }
+
+/* Зона фото: висота 250px, відступи 30px 20px */
+.media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 250px;
+  overflow: hidden;
+}
+/* М'яке світіння за товаром (у макеті — розмитий еліпс) */
+.glow {
+  position: absolute;
+  inset: 0;
+  /* Макет: біле коло 90px (#F7F7F8) з Layer blur 220 рівно по центру зони фото. Таке розмиття (гаусіана) дає
+     ≈8% білого в центрі, що спадає до ≈3.5% біля країв і ≈2% у кутах. Заміри пікселів макета: центр ≈ #222226,
+     краї ≈ #1B1B20, кути ≈ #17171B, нижній блок #111116 — тож світло чітко видно в центрі, а до країв воно згасає */
+  background: radial-gradient(circle farthest-corner at 50% 50%,
+    rgb(247 247 248 / 0.08) 0%,
+    rgb(247 247 248 / 0.07) 32%,
+    rgb(247 247 248 / 0.053) 53%,
+    rgb(247 247 248 / 0.035) 75%,
+    rgb(247 247 248 / 0.019) 100%);
+}
+.image {
+  position: absolute;
+  inset: 30px 20px;
+  width: calc(100% - 40px);
+  height: calc(100% - 60px);
+  object-fit: contain;
+}
+.placeholder { font-size: 64px; color: var(--text-tertiary); }
+
+/* Бейдж: New — зелений, знижка — фіолетовий (Status/Discount) */
+.badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: var(--icon-accent);
+  color: var(--text-inverse);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+.badgeDiscount { background: var(--status-discount); color: var(--text-primary); }
+
+/* Кнопка "серце": коло 36px */
+/* Сердечко з макету (Product Card → "favorites"): коло 36px Surface/Icon Button, відступ 13px від кута,
+   іконка 20px сіра (Icon/Secondary) — не біла */
+.favorite {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  z-index: 2; /* над посиланням, що розтягнуте на всю картку */
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 100px;
+  background: var(--surface-icon-button);
+  color: var(--icon-secondary);
+}
+.favorite :global(.icon) { font-size: 20px; } /* :global — клас .icon глобальний, не з цього CSS-модуля */
+.favorite:hover { color: var(--icon-accent); }
+.filled { font-variation-settings: 'FILL' 1; color: var(--status-favorite); }
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+}
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--caption-size);
+  line-height: var(--caption-line);
+  font-weight: 500;
+}
+.category { color: var(--text-tertiary); text-transform: uppercase; }
+.inStock, .lowStock, .outOfStock { display: inline-flex; align-items: center; gap: 6px; }
+.inStock { color: var(--status-available); }
+.lowStock { color: var(--status-warning); }
+.outOfStock { color: var(--status-unavailable); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+
+/* Назва — H3 (Outfit SemiBold 22/28) */
+/* Назва займає до ДВОХ рядків (евристична оцінка, п. 5): раніше "Nintendo Switc…" обрізалось уже на першому.
+   Якщо й двох рядків мало, текст обрізається "…" (повна назва — на сторінці товару і для скрінрідера в посиланні).
+   Короткі назви лишаються в один рядок, а картки в одному ряду сітки мають однакову висоту (li і картка розтягуються,
+   ціна й кошик притиснуті донизу через margin-top: auto), тож макет не змінюється. Опис, як і раніше, в один рядок */
+.title {
+  padding-top: 2px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: var(--h3-size);
+  line-height: var(--h3-line);
+}
+/* "Розтягнуте" посилання: невидимий шар на всю картку — клік будь-де веде на товар */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.link:focus-visible { outline: none; } /* фокус показує рамка всієї картки (.card:has(:focus-visible)) */
+
+.description {
+  margin-top: 4px; /* разом з gap 4px = 8px між назвою та описом, як у макеті */
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--body-m-size);
+  line-height: var(--body-m-line);
+  color: var(--text-secondary);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 12px; /* + gap 4px = 16px від опису до ціни, як у макеті */
+}
+/* Ціна — Price/Product: Outfit Bold 20/32, акцентний колір */
+.price {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--price-size);
+  line-height: var(--price-line);
+  color: var(--text-accent);
+}
+/* Кнопка "в кошик" — secondary: темна з рамкою 2px */
+.cartButton {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 56px; /* кнопка в макеті 56x52 */
+  height: 52px;
+  padding: 0;
+  border: 2px solid var(--border-default);
+  border-radius: 10px;
+  background: var(--action-secondary);
+  color: var(--icon-primary);
+}
+.cartButton:hover:not(:disabled) { border-color: var(--action-primary); }
+.cartButton:disabled { cursor: not-allowed; background: var(--action-secondary-disabled); color: var(--text-tertiary); }
+
+/* Компактна картка (вузька колонка, напр. 2 картки в ряд на телефоні — макет Catalog Mobile):
+   менше фото й відступи, статус наявності під категорією, опис в один рядок з "..." */
+@container (max-width: 230px) {
+  .media { height: 170px; }
+  .image { inset: 16px 12px; width: calc(100% - 24px); height: calc(100% - 32px); }
+  .body { padding: 12px; }
+  .meta { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .title { font-size: var(--h4-size); line-height: 30px; }
+  .description { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  /* Макет "product card mobile": ціна Outfit SemiBold 18/30, кнопка кошика 44×44 */
+  .price { font-weight: 600; font-size: 18px; line-height: 30px; }
+  .cartButton { width: 44px; height: 44px; padding: 0; }
+  .badge { font-size: 12px; padding: 0 8px; }
+  .favorite { width: 32px; height: 32px; }
+}
