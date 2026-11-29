@@ -79,7 +79,7 @@ public class FavouriteService {
     private FavouriteDtos.FavouriteResponse toResponse(Favourite favourite) {
         Product product = favourite.getProduct();
         return new FavouriteDtos.FavouriteResponse(
-            favourite.getId(), product.getId(), product.getName(), product.getCategory(), product.getBrand(),
+            favourite.getId(), product.getId(), product.getName(), product.getCategory().getLabel(), product.getBrand(),
             product.getImageUrl(), product.getPrice(), product.getDiscountPercent(),
             product.getInStock(), product.getStock());
     }
