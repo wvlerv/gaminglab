@@ -18,8 +18,9 @@ public class Product {
     private Long id;
     @Column(nullable=false)
     private String name;
+    @Convert(converter = ProductCategoryConverter.class)
     @Column(nullable=false)
-    private String category;
+    private ProductCategory category;
     @Column(nullable=false)
     private String brand;
     private String platform;

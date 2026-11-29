@@ -32,9 +32,28 @@ public class ProductService {
                     cb.like(cb.lower(featureJoin.as(String.class)), value)
                 ));
             }
-            if (categories != null && !categories.isEmpty()) predicates.add(root.get("category").in(categories));
+            if (categories != null && !categories.isEmpty()) {
+                List<ProductCategory> categoryValues = categories.stream()
+                    .map(value -> {
+                        try { return ProductCategory.fromLabel(value); }
+                        catch (IllegalArgumentException exception) { return null; }
+                    })
+                    .filter(Objects::nonNull)
+                    .toList();
+                if (categoryValues.isEmpty()) {
+                    predicates.add(cb.disjunction());
+                } else {
+                    predicates.add(root.get("category").in(categoryValues));
+                }
+            }
             if (brands != null && !brands.isEmpty()) predicates.add(root.get("brand").in(brands));
-            if (platforms != null && !platforms.isEmpty()) predicates.add(root.get("platform").in(platforms));
+            if (platforms != null && !platforms.isEmpty()) {
+                var compatibilityJoin = root.joinSet("compatibility", jakarta.persistence.criteria.JoinType.LEFT);
+                predicates.add(cb.or(
+                    root.get("platform").in(platforms),
+                    compatibilityJoin.in(platforms)
+                ));
+            }
             if (features != null && !features.isEmpty()) {
                 var featureJoin = root.join("features");
                 predicates.add(featureJoin.in(features));
@@ -53,7 +72,7 @@ public class ProductService {
     public List<Product> popular() { return repository.findTop12ByPopularTrueOrderByIdDesc(); }
     public List<Product> frequentlyBoughtTogether(Long id) {
         return findById(id)
-            .map(product -> repository.findTop4ByCategoryIgnoreCaseAndIdNotOrderByIdDesc(product.getCategory(), id))
+            .map(product -> repository.findTop4ByCategoryAndIdNotOrderByIdDesc(product.getCategory(), id))
             .orElse(List.of());
     }
 
@@ -64,7 +83,7 @@ public class ProductService {
         for (Product p : repository.findAll()) {
             if (p.getName().toLowerCase(Locale.ROOT).contains(needle)) values.add(p.getName());
             if (p.getBrand().toLowerCase(Locale.ROOT).contains(needle)) values.add(p.getBrand());
-            if (p.getCategory().toLowerCase(Locale.ROOT).contains(needle)) values.add(p.getCategory());
+            if (p.getCategory().getLabel().toLowerCase(Locale.ROOT).contains(needle)) values.add(p.getCategory().getLabel());
             if (values.size() >= Math.max(limit, 1)) break;
         }
         return new ArrayList<>(values);
@@ -73,7 +92,7 @@ public class ProductService {
     public ProductFilters filters() {
         List<Product> all = repository.findAll();
         return new ProductFilters(
-            sorted(all.stream().map(Product::getCategory).filter(Objects::nonNull)),
+            sorted(all.stream().map(Product::getCategory).filter(Objects::nonNull).map(ProductCategory::getLabel)),
             sorted(all.stream().map(Product::getBrand).filter(Objects::nonNull)),
             sorted(all.stream().map(Product::getPlatform).filter(Objects::nonNull)),
             sorted(all.stream().flatMap(p -> p.getFeatures().stream())));
