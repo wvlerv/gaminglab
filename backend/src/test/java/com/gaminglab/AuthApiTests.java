@@ -64,6 +64,7 @@ class AuthApiTests {
                 .content("""
                     {"firstName":"A","lastName":"B","email":"a@b.com","password":"12345678","acceptedTerms":true}
                     """))
-            .andExpect(status().isBadRequest());
+            .andExpect(status().isConflict())
+            .andExpect(jsonPath("$.message").value("An account with this email already exists. Try logging in."));
     }
 }
