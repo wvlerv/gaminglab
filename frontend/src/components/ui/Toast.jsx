@@ -1,19 +1,16 @@
-import { useEffect } from 'react'
+import useAutoDismiss from '../../hooks/useAutoDismiss.js'
 import styles from './Toast.module.css'
 
 // Повідомлення у правому верхньому куті ("Changes saved"). role="status" — скрінрідер озвучить текст.
-// Пропси: message ({ title, text } або null), onClose — ховає повідомлення (автоматично через 4 с).
+// Пропси: message ({ title, text } або null), onClose — ховає повідомлення (автоматично через 6 с,
+// але не поки на ньому курсор чи фокус — WCAG 2.2.1).
 export default function Toast({ message, onClose }) {
-  useEffect(() => {
-    if (!message) return
-    const timer = setTimeout(onClose, 4000)
-    return () => clearTimeout(timer)
-  }, [message, onClose])
+  const pauseHandlers = useAutoDismiss(message, onClose)
 
   return (
     <div role="status" className={styles.region}>
       {message && (
-        <div className={styles.toast}>
+        <div className={styles.toast} {...pauseHandlers}>
           <span className={`icon ${styles.ok}`} aria-hidden="true">check</span>
           <div className={styles.body}>
             <p className={styles.title}>{message.title}</p>

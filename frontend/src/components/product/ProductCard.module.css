@@ -107,13 +107,18 @@
 .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
 
 /* Назва — H3 (Outfit SemiBold 22/28) */
-/* У макеті висота текстового блоку фіксована (картка 430px): назва та опис — по одному рядку,
-   довгий текст обрізається "..." (повна назва — на сторінці товару і для скрінрідера в посиланні) */
+/* Назва займає до ДВОХ рядків (евристична оцінка, п. 5): раніше "Nintendo Switc…" обрізалось уже на першому.
+   Якщо й двох рядків мало, текст обрізається "…" (повна назва — на сторінці товару і для скрінрідера в посиланні).
+   Короткі назви лишаються в один рядок, а картки в одному ряду сітки мають однакову висоту (li і картка розтягуються,
+   ціна й кошик притиснуті донизу через margin-top: auto), тож макет не змінюється. Опис, як і раніше, в один рядок */
 .title {
   padding-top: 2px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
   font-size: var(--h3-size);
   line-height: var(--h3-line);
 }

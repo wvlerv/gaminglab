@@ -11,6 +11,7 @@ export function CartProvider({ children }) {
   const [cart, setCart] = useState(null)        // відповідь бекенду: { cartId, items, subtotal, itemCount }
   const [isOpen, setIsOpen] = useState(false)   // відкрита бічна панель кошика чи ні
   const [lastAdded, setLastAdded] = useState(null) // для повідомлення "Added to cart"
+  const [lastRemoved, setLastRemoved] = useState(null) // для повідомлення "removed from cart" з кнопкою Undo
 
   // Під час запуску застосунку завантажуємо кошик із сервера (синхронізація з бекендом)
   useEffect(() => {
@@ -29,16 +30,29 @@ export function CartProvider({ children }) {
     setCart(await updateCartItem(itemId, quantity))
   }, [])
 
+  // Видалення одразу йде на бекенд, але ми запам'ятовуємо позицію, щоб її можна було повернути кнопкою Undo
   const removeItem = useCallback(async (itemId) => {
+    const removed = cart?.items?.find((item) => item.id === itemId)
     setCart(await removeCartItem(itemId))
-  }, [])
+    if (removed) {
+      setLastRemoved({ productId: removed.productId, name: removed.name, quantity: removed.quantity, color: removed.color ?? null, at: Date.now() })
+    }
+  }, [cart])
+
+  // Undo: додаємо видалену позицію назад (той самий товар, кількість і колір). Помилку обробляє той, хто викликав
+  const undoRemove = useCallback(async () => {
+    if (!lastRemoved) return
+    setCart(await addCartItem(lastRemoved.productId, lastRemoved.quantity, lastRemoved.color))
+    setLastRemoved(null)
+  }, [lastRemoved])
+  const clearLastRemoved = useCallback(() => setLastRemoved(null), [])
 
   // Відкриваючи кошик, ховаємо повідомлення "Added to cart" — панель і так показує товар
   // Після оформлення замовлення бекенд очищає кошик — завантажуємо новий (порожній)
   const refreshCart = useCallback(async () => { setCart(await fetchCart()) }, [])
 
   const openCart = useCallback(() => { setIsOpen(true); setLastAdded(null) }, [])
-  const closeCart = useCallback(() => setIsOpen(false), [])
+  const closeCart = useCallback(() => { setIsOpen(false); setLastRemoved(null) }, [])
   const clearLastAdded = useCallback(() => setLastAdded(null), [])
 
   const count = cart?.items?.reduce((sum, item) => sum + item.quantity, 0) ?? 0
@@ -55,8 +69,11 @@ export function CartProvider({ children }) {
     closeCart,
     lastAdded,
     clearLastAdded,
+    lastRemoved,
+    undoRemove,
+    clearLastRemoved,
     refreshCart,
-  }), [cart, count, addItem, updateItem, removeItem, isOpen, openCart, closeCart, lastAdded, clearLastAdded, refreshCart])
+  }), [cart, count, addItem, updateItem, removeItem, isOpen, openCart, closeCart, lastAdded, clearLastAdded, lastRemoved, undoRemove, clearLastRemoved, refreshCart])
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }

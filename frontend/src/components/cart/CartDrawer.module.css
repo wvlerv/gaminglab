@@ -46,6 +46,25 @@
 .close { display: grid; padding: 4px; border: 0; border-radius: 8px; background: none; color: var(--icon-primary); }
 .close:hover { background: var(--surface-raised); }
 
+/* Повідомлення "removed from cart" + Undo — під заголовком панелі */
+.undo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 24px 0;
+  padding: 12px 16px;
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  background: var(--surface-raised);
+  font-size: var(--body-m-size);
+  line-height: 20px;
+}
+.undo p { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.undoButton { padding: 0; border: 0; background: none; font-weight: 700; color: var(--action-primary); white-space: nowrap; }
+.undoButton:hover { text-decoration: underline; }
+@media (max-width: 600px) { .undo { margin-inline: 16px; } }
+
 /* Позиції кошика */
 .items { flex: 1; overflow-y: auto; list-style: none; padding: 0 24px; }
 .item {

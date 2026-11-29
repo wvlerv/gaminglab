@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import AccountLayout from '../../components/account/AccountLayout.jsx'
 import Button from '../../components/ui/Button.jsx'
+import Spinner from '../../components/ui/Spinner.jsx'
 import ConfirmDialog from '../../components/ui/ConfirmDialog.jsx'
 import { getOrder } from '../../api/orders.js'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle.js'
@@ -35,7 +36,7 @@ export default function OrderDetailsPage() {
       </AccountLayout>
     )
   }
-  if (!order) return <AccountLayout crumbs={crumbs} title={`Order #${orderNumber}`}><p className={styles.muted}>Loading…</p></AccountLayout>
+  if (!order) return <AccountLayout crumbs={crumbs} title={`Order #${orderNumber}`}><Spinner label="Loading order" /></AccountLayout>
 
   const status = STATUS_INFO[order.status] ?? { label: order.status, tone: 'warning' }
   const step = STATUS_STEP[order.status] ?? -1

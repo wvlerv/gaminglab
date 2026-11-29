@@ -63,8 +63,9 @@
 
 .submit { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 32px; text-align: center; }
 .placeOrder { width: 100%; }
-/* "Неповна" форма: кнопка приглушена (як у макеті), але лишається клікабельною */
-.placeOrderIdle { background: var(--action-primary-disabled) !important; color: var(--text-secondary) !important; }
+/* "Неповна" форма: кнопка приглушена (як у макеті), але лишається клікабельною. Текст світліший за --text-secondary:
+   на сірому фоні #555560 він мав контраст 3.7:1, а з --text-primary — 6.9:1 (WCAG AA вимагає 4.5:1) */
+.placeOrderIdle { background: var(--action-primary-disabled) !important; color: var(--text-primary) !important; }
 .hint { min-height: 16px; font-size: var(--caption-size); line-height: 16px; font-weight: 500; color: var(--text-secondary); }
 /* Форма заповнена — підказки немає: рядок не займає місця і "з'їдає" зайвий gap 12px, тож замок одразу через 12px під кнопкою.
    Елемент лишається в DOM, щоб aria-live озвучив підказку, коли вона з'явиться */

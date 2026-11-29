@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import Button from '../components/ui/Button.jsx'
+import Spinner from '../components/ui/Spinner.jsx'
 import ProductCard from '../components/product/ProductCard.jsx'
 import { useApi } from '../hooks/useApi.js'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
@@ -55,7 +56,7 @@ export default function HomePage() {
           <Button variant="link" to="/catalog" iconRight="arrow_forward"><span>View all<span className={styles.longLabel}> products</span></span></Button>
         </div>
 
-        {loading && <p className={styles.status}>Loading products…</p>}
+        {loading && <Spinner label="Loading products" />}
         {error && <p className={styles.status} role="alert">Could not load products. Please try again later.</p>}
         {newArrivals && (
           <ul className={styles.productGrid}>

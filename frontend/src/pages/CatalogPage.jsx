@@ -5,6 +5,7 @@ import FilterGroup from '../components/catalog/FilterGroup.jsx'
 import SearchNoResults from '../components/catalog/SearchNoResults.jsx'
 import SortDropdown from '../components/catalog/SortDropdown.jsx'
 import Button from '../components/ui/Button.jsx'
+import Spinner from '../components/ui/Spinner.jsx'
 import { useApi } from '../hooks/useApi.js'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import { getFilters, getProducts } from '../api/products.js'
@@ -195,6 +196,7 @@ export default function CatalogPage() {
             <SortDropdown options={SORT_OPTIONS} value={sort} onChange={setSort} className={`${styles.pill} ${styles.sortPill}`} />
           </div>
 
+          {loading && products.length === 0 && !error && <Spinner label="Loading products" />}
           {error && <p role="alert" className={styles.message}>Could not load products. Please try again later.</p>}
 
           {!loading && !error && products.length === 0 && (

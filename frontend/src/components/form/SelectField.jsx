@@ -93,7 +93,7 @@ export default function SelectField({ id, name, label, error, required = false, 
   return (
     <div className={styles.field}>
       <label htmlFor={id} className={styles.label}>
-        {label}{required && <span aria-hidden="true"> *</span>}
+        {label}{required && <><span aria-hidden="true"> *</span><span className="visually-hidden"> (required)</span></>}
       </label>
       <div className={styles.selectWrap} ref={wrapRef}>
         <button
@@ -105,7 +105,6 @@ export default function SelectField({ id, name, label, error, required = false, 
           aria-haspopup="listbox"
           aria-expanded={open}
           aria-controls={listId}
-          aria-required={required}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : undefined}
           disabled={disabled}

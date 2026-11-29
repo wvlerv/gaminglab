@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import AccountLayout from '../../components/account/AccountLayout.jsx'
 import Button from '../../components/ui/Button.jsx'
+import Spinner from '../../components/ui/Spinner.jsx'
 import ConfirmDialog from '../../components/ui/ConfirmDialog.jsx'
 import { getMyOrders } from '../../api/orders.js'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle.js'
@@ -41,7 +42,7 @@ export default function OrdersPage() {
       </div>
 
       {actions.error && <p role="alert" className={styles.error}>{actions.error}</p>}
-      {!orders && <p className={styles.muted}>Loading orders…</p>}
+      {!orders && <Spinner label="Loading orders" />}
       {orders && visible.length === 0 && (
         <div className={`${styles.card} ${styles.empty}`}>
           <h2 className={styles.cardTitle}>No orders here yet</h2>

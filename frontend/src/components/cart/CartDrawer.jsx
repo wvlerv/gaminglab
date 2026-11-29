@@ -6,6 +6,7 @@ import { useCart } from '../../context/CartContext.jsx'
 import { assetUrl } from '../../api/client.js'
 import { formatPrice } from '../../utils/format.js'
 import { colorName } from '../../utils/colors.js'
+import useAutoDismiss from '../../hooks/useAutoDismiss.js'
 import styles from './CartDrawer.module.css'
 
 // Бічна панель кошика (у PRD — "інтерактивний кошик, виїзна бічна панель поверх сторінки").
@@ -13,8 +14,26 @@ import styles from './CartDrawer.module.css'
 //  • утримує фокус клавіатури всередині панелі,
 //  • закриває її клавішею Esc,
 //  • робить решту сторінки недоступною, поки кошик відкритий.
+// Повідомлення "<товар> removed from cart" з кнопкою Undo. Показується в самій панелі: кошик — модальне вікно,
+// тож повідомлення поза ним було б недосяжне. Через 6 с зникає, але не поки на ньому курсор чи фокус.
+function UndoNotice({ removed, onUndo, onDismiss }) {
+  const [failed, setFailed] = useState(false)
+  const pauseHandlers = useAutoDismiss(removed, onDismiss)
+
+  async function handleUndo() {
+    try { await onUndo() } catch { setFailed(true) }
+  }
+
+  return (
+    <div className={styles.undo} {...pauseHandlers}>
+      <p>{failed ? 'Couldn’t restore the item. Please add it again.' : <><strong>{removed.name}</strong> removed from cart</>}</p>
+      {!failed && <button type="button" className={styles.undoButton} onClick={handleUndo}>Undo</button>}
+    </div>
+  )
+}
+
 export default function CartDrawer() {
-  const { cart, count, isOpen, closeCart, updateItem, removeItem } = useCart()
+  const { cart, count, isOpen, closeCart, updateItem, removeItem, lastRemoved, undoRemove, clearLastRemoved } = useCart()
   const dialogRef = useRef(null)
   const [error, setError] = useState('')
 
@@ -50,6 +69,11 @@ export default function CartDrawer() {
             <span className="icon" aria-hidden="true">close</span>
           </button>
         </header>
+
+        {/* role="status" стоїть завжди, а повідомлення з'являється всередині — так скрінрідер його озвучує */}
+        <div role="status">
+          {lastRemoved && <UndoNotice key={lastRemoved.at} removed={lastRemoved} onUndo={undoRemove} onDismiss={clearLastRemoved} />}
+        </div>
 
         {items.length === 0 ? (
           <div className={styles.empty}>

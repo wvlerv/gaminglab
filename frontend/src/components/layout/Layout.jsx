@@ -4,6 +4,7 @@ import Header from './Header.jsx'
 import Footer from './Footer.jsx'
 import CartDrawer from '../cart/CartDrawer.jsx'
 import AddedToast from '../cart/AddedToast.jsx'
+import Spinner from '../ui/Spinner.jsx'
 import { useCart } from '../../context/CartContext.jsx'
 import { useAuth } from '../../context/AuthContext.jsx'
 
@@ -24,7 +25,7 @@ export default function Layout() {
       {/* tabIndex={-1}: "Skip to content" переводить фокус саме в main, а не лише прокручує сторінку */}
       <main id="main" tabIndex={-1}>
         {/* Suspense тут, а не навколо всього застосунку: поки вантажиться сторінка, шапка і футер лишаються на місці */}
-        <Suspense fallback={<p className="container" style={{ padding: '64px 0' }} role="status">Loading…</p>}>
+        <Suspense fallback={<div className="container" style={{ padding: '64px 0' }}><Spinner label="Loading page" /></div>}>
           <Outlet />
         </Suspense>
       </main>

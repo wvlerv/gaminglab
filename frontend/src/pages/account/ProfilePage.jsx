@@ -3,6 +3,7 @@ import AccountLayout from '../../components/account/AccountLayout.jsx'
 import TextField from '../../components/form/TextField.jsx'
 import SelectField from '../../components/form/SelectField.jsx'
 import Button from '../../components/ui/Button.jsx'
+import Spinner from '../../components/ui/Spinner.jsx'
 import Toast from '../../components/ui/Toast.jsx'
 import { useAuth } from '../../context/AuthContext.jsx'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle.js'
@@ -25,7 +26,7 @@ export default function ProfilePage() {
   return (
     <AccountLayout crumbs={[{ label: 'Account' }]} title="My account" subtitle="Manage your personal details, delivery preferences and orders.">
       <Toast message={toast} onClose={closeToast} />
-      {!profile ? <p className={styles.muted}>Loading…</p> : (
+      {!profile ? <Spinner label="Loading profile" /> : (
         <>
           <PersonalForm profile={profile} onSaved={(p) => { setProfile(p); setUser((u) => ({ ...u, firstName: p.firstName, lastName: p.lastName })); setToast({ title: 'Changes saved', text: 'Your personal information has been updated.' }) }} />
           <DeliveryForm profile={profile} onSaved={(p) => { setProfile(p); setToast({ title: 'Preferences saved', text: 'We’ll prefill checkout with these details.' }) }} />

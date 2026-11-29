@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router'
 import Button from '../components/ui/Button.jsx'
 import ProductCard from '../components/product/ProductCard.jsx'
 import QuantityCounter from '../components/ui/QuantityCounter.jsx'
+import Spinner from '../components/ui/Spinner.jsx'
 import { useApi } from '../hooks/useApi.js'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import { useCart } from '../context/CartContext.jsx'
@@ -26,7 +27,7 @@ export default function ProductPage() {
   const notFound = error?.status === 404 || error?.status === 400
   useDocumentTitle(product ? product.name : error ? (notFound ? 'Product not found' : 'Could not load product') : null)
 
-  if (loading && !product) return <p className={`container ${styles.message}`}>Loading product…</p>
+  if (loading && !product) return <div className="container" style={{ padding: '64px 0' }}><Spinner label="Loading product" /></div>
   if (error) {
     return (
       <section className={`container ${styles.message}`}>
@@ -177,7 +178,11 @@ function ProductDetails({ product, related }) {
           {inStock && (
             <div className={styles.block}>
               <p className={styles.label}>Quantity:</p>
-              <QuantityCounter value={quantity} onChange={setQuantity} max={maxQuantity} label={`Quantity of ${name}`} />
+              <div className={styles.qtyRow}>
+                <QuantityCounter value={quantity} onChange={setQuantity} max={maxQuantity} label={`Quantity of ${name}`} />
+                {/* Кнопка "+" на межі запасу вимикається — пояснюємо чому. role="status" стоїть завжди, текст з'являється всередині */}
+                <p role="status" className={styles.limitHint}>{quantity >= maxQuantity ? `Only ${maxQuantity} in stock` : ''}</p>
+              </div>
             </div>
           )}
 
