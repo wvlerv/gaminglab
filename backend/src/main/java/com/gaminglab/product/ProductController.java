@@ -31,7 +31,7 @@ public class ProductController {
                                 @RequestParam(defaultValue="0") int page,
                                 @RequestParam(defaultValue="12") int size) {
         Sort sorting = switch (sort) {
-            case "newest" -> Sort.by(Sort.Direction.DESC, "id");
+            case "newest" -> Sort.by(Sort.Direction.DESC, "isNew").and(Sort.by(Sort.Direction.DESC, "id"));
             case "price-asc" -> Sort.by(Sort.Direction.ASC, "price");
             case "price-desc" -> Sort.by(Sort.Direction.DESC, "price");
             default -> Sort.by(Sort.Direction.DESC, "popular").and(Sort.by(Sort.Direction.DESC, "id"));
