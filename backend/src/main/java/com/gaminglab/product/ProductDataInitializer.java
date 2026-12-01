@@ -20,7 +20,7 @@ public class ProductDataInitializer implements CommandLineRunner {
             "The Razer Viper V3 Pro delivers tournament-grade tracking and ultra-fast wireless response in an ultra-lightweight 59 g body.",
             "59 g", "Wireless", "30K optical sensor, 8000 Hz polling", "Up to 95 hours",
             Set.of("PC", "PlayStation 5", "Xbox Series X/S", "Nintendo Switch"),
-            Set.of("#C8FF24"), Set.of("Wireless", "Ultra-lightweight", "RGB lighting", "High-precision sensor"),
+            Set.of("#FFFFFF"), Set.of("Wireless", "Ultra-lightweight", "RGB lighting", "High-precision sensor"),
             "4.80", 25, "/images/products/viper-v3-pro.png");
 
         save("Logitech G PRO X 2", "Headset", "Logitech", "PC", "Immersive audio experience.",
@@ -49,7 +49,7 @@ public class ProductDataInitializer implements CommandLineRunner {
             "Premium PlayStation 5 controller with replaceable stick modules, adjustable triggers and programmable rear buttons.",
             "325 g", "Wireless / USB-C", "Dual actuators and adaptive triggers", "Up to 10 hours",
             Set.of("PlayStation 5", "PC"),
-            Set.of("#FFFFFF"), Set.of("Wireless", "Bluetooth", "Custom profiles", "Adaptive triggers", "Replaceable sticks"),
+            Set.of("#111111"), Set.of("Wireless", "Bluetooth", "Custom profiles", "Adaptive triggers", "Replaceable sticks"),
             "4.50", 31, "/images/products/dualsense-edge.png");
 
         save("Razer Basilisk V3", "Mouse", "Razer", "PC", "Ergonomic, customizable gaming mouse.",
@@ -76,7 +76,7 @@ public class ProductDataInitializer implements CommandLineRunner {
             "Modern Xbox controller with textured grips, hybrid D-pad and low-latency wireless support for console and PC.",
             "287 g", "Wireless / USB-C", "Standard Hall-effectless analog sticks", "Up to 40 hours with replaceable batteries",
             Set.of("Xbox Series X/S", "PC", "Android", "iOS"),
-            Set.of("#FFFFFF"), Set.of("Wireless", "Bluetooth", "Textured grips", "Share button"),
+            Set.of("#111111"), Set.of("Wireless", "Bluetooth", "Textured grips", "Share button"),
             "4.60", 54, "/images/products/dualsense-edge.png");
 
         save("Nintendo Switch Pro Controller", "Controller", "Nintendo", "Nintendo Switch", "Comfortable control for every play session.",
@@ -84,7 +84,7 @@ public class ProductDataInitializer implements CommandLineRunner {
             "Ergonomic Nintendo Switch controller with motion control, HD rumble and NFC support for Amiibo.",
             "246 g", "Wireless Bluetooth / USB-C", "Motion sensors and HD rumble", "Up to 40 hours",
             Set.of("Nintendo Switch", "PC", "Android"),
-            Set.of("#FFFFFF"), Set.of("Wireless", "Bluetooth", "Motion control", "Amiibo NFC", "HD rumble"),
+            Set.of("#111111"), Set.of("Wireless", "Bluetooth", "Motion control", "Amiibo NFC", "HD rumble"),
             "4.70", 73, "/images/products/dualsense-edge.png");
 
         save("Razer BlackWidow V4", "Keyboard", "Razer", "PC", "Mechanical keyboard with RGB lighting.",
@@ -109,7 +109,7 @@ public class ProductDataInitializer implements CommandLineRunner {
             "65999", 0, false, false, true, 0,
             "Premium 14-inch gaming laptop combining strong performance, a portable chassis and high-refresh display.",
             "1.50 kg", "USB-C / HDMI / Wi-Fi", "AMD Ryzen 9 / NVIDIA RTX 4060", "Up to 10 hours",
-            Set.of("PC", "Windows"), Set.of("#9DA6FF"),
+            Set.of("PC", "Windows"), Set.of("#111111"),
             Set.of("High refresh rate", "Lightweight", "Wi-Fi 6", "RGB keyboard"),
             "4.80", 34, "/images/products/laptop.png");
 
@@ -133,7 +133,7 @@ public class ProductDataInitializer implements CommandLineRunner {
             "1799", 0, true, false, false, 22,
             "Extra-large micro-weave mouse mat providing smooth tracking and a stable anti-slip rubber base.",
             "700 g", "Not applicable", "Micro-weave fabric", "Not applicable",
-            Set.of("PC"), Set.of("#111111"),
+            Set.of("PC"), Set.of("#FFFFFF"),
             Set.of("Extra-large", "Anti-slip base", "Micro-weave", "Machine washable"),
             "4.60", 39, "/images/products/mat.webp");
 
