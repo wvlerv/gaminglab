@@ -16,6 +16,7 @@ import styles from './ProductPage.module.css'
 
 const ALL_PLATFORMS = ['PC', 'PlayStation 5', 'Xbox Series X/S', 'Nintendo Switch']
 const LOW_STOCK_LIMIT = 5
+const COLOR_ORDER = ['#000000', '#FFFFFF', '#E91E63']
 
 export default function ProductPage() {
   const { id } = useParams() // /product/5 -> id = "5"
@@ -49,7 +50,13 @@ function ProductDetails({ product, related }) {
   const { addItem, openCart } = useCart()
   const favourites = useFavourites()
   const isFavourite = favourites.isFavourite(product.id)
-  const colors = product.colors ?? []
+  const colors = [...(product.colors ?? [])].sort((a, b) => {
+    const ai = COLOR_ORDER.indexOf(a?.toUpperCase?.() ?? '')
+    const bi = COLOR_ORDER.indexOf(b?.toUpperCase?.() ?? '')
+    const ar = ai === -1 ? Number.MAX_SAFE_INTEGER : ai
+    const br = bi === -1 ? Number.MAX_SAFE_INTEGER : bi
+    return ar - br
+  })
 
   // ЛОКАЛЬНИЙ СТАН: потрібен лише на цій сторінці, поки товар не додано в кошик
   const [color, setColor] = useState(colors[0] ?? null)
@@ -57,6 +64,7 @@ function ProductDetails({ product, related }) {
   const [status, setStatus] = useState({ type: 'idle', message: '' })
 
   const { name, category, price, inStock, stock, rating, reviewCount, imageUrl, discountPercent } = product
+  const displayImage = product.colorImages?.[color] ?? imageUrl
   const lowStock = inStock && stock > 0 && stock <= LOW_STOCK_LIMIT
   const maxQuantity = Math.max(stock ?? 1, 1)
 
@@ -97,8 +105,8 @@ function ProductDetails({ product, related }) {
       <div className={styles.top}>
         {/* ---------- Галерея ---------- */}
         <div className={styles.gallery}>
-          {imageUrl
-            ? <img src={assetUrl(imageUrl)} alt={name} className={styles.mainImage} />
+          {displayImage
+            ? <img src={assetUrl(displayImage)} alt={`${name} in ${colorName(color)}`} className={styles.mainImage} />
             : <span className={`icon ${styles.noImage}`} aria-hidden="true">image</span>}
           {discountPercent > 0 && <span className={styles.badge}>-{discountPercent}%</span>}
           {/* "Серце" на фото — як у макеті: зберегти товар у "Збережене" */}

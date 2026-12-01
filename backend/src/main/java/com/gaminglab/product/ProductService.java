@@ -68,11 +68,38 @@ public class ProductService {
     }
 
     public Optional<Product> findById(Long id) { return repository.findById(id); }
-    public List<Product> newArrivals() { return repository.findTop6ByOrderByIdDesc(); }
+    public List<Product> newArrivals() { return repository.findTop6ByIsNewTrueOrderByIdDesc(); }
     public List<Product> popular() { return repository.findTop12ByPopularTrueOrderByIdDesc(); }
     public List<Product> frequentlyBoughtTogether(Long id) {
+        Map<String, List<String>> linksByName = Map.ofEntries(
+            Map.entry("Viper V3 Pro", List.of("Razer Gigantus V2 XXL", "Hator Rockfall 3", "Gaming Desktop Pro")),
+            Map.entry("Logitech G PRO X 2", List.of("Gaming Desktop Pro", "Razer BlackWidow V4", "Razer Basilisk V3")),
+            Map.entry("Arozzi Arena Desk", List.of("Razer Iskur V2", "Razer Basilisk V3", "Razer Gigantus V2 XXL")),
+            Map.entry("Razer Iskur V2", List.of("Arozzi Arena Desk", "Razer Gigantus V2 XXL")),
+            Map.entry("PlayStation 5 Slim", List.of("DualSense Edge", "ROG Swift OLED PG32UCDM", "SteelSeries Arctis Nova")),
+            Map.entry("DualSense Edge", List.of("PlayStation 5 Slim", "SteelSeries Arctis Nova")),
+            Map.entry("Xbox Wireless Controller", List.of("ROG Swift OLED PG32UCDM", "SteelSeries Arctis Nova")),
+            Map.entry("Nintendo Switch Pro Controller", List.of("SteelSeries Arctis Nova")),
+            Map.entry("Gaming Desktop Pro", List.of("ROG Swift OLED PG32UCDM", "Hator Rockfall 3", "Razer Basilisk V3", "Logitech G PRO X 2")),
+            Map.entry("ROG Zephyrus G14", List.of("Razer Basilisk V3", "Razer Seiren V3 Mini", "Logitech MX Brio")),
+            Map.entry("Razer BlackWidow V4", List.of("Razer Basilisk V3", "Razer Gigantus V2 XXL")),
+            Map.entry("Hator Rockfall 3", List.of("Razer Basilisk V3", "Razer Gigantus V2 XXL")),
+            Map.entry("Razer Basilisk V3", List.of("Razer BlackWidow V4", "Razer Gigantus V2 XXL", "Gaming Desktop Pro")),
+            Map.entry("SteelSeries Arctis Nova", List.of("PlayStation 5 Slim", "DualSense Edge")),
+            Map.entry("ROG Swift OLED PG32UCDM", List.of("Gaming Desktop Pro", "PlayStation 5 Slim")),
+            Map.entry("Samsung 990 PRO 2TB", List.of("PlayStation 5 Slim", "Gaming Desktop Pro")),
+            Map.entry("Razer Gigantus V2 XXL", List.of("Razer Basilisk V3", "Razer BlackWidow V4")),
+            Map.entry("Razer Seiren V3 Mini", List.of("ROG Zephyrus G14", "Logitech MX Brio")),
+            Map.entry("Logitech MX Brio", List.of("ROG Zephyrus G14", "Razer Seiren V3 Mini"))
+        );
+
         return findById(id)
-            .map(product -> repository.findTop4ByCategoryAndIdNotOrderByIdDesc(product.getCategory(), id))
+            .map(product -> linksByName.getOrDefault(product.getName(), List.of()).stream()
+                .map(repository::findByNameIgnoreCase)
+                .flatMap(Optional::stream)
+                .distinct()
+                .limit(4)
+                .toList())
             .orElse(List.of());
     }
 

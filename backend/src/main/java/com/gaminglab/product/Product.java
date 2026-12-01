@@ -5,7 +5,9 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.NoArgsConstructor;
 import java.math.BigDecimal;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 
 @Entity
@@ -53,6 +55,12 @@ public class Product {
     @CollectionTable(name="product_colors", joinColumns=@JoinColumn(name="product_id"))
     @Column(name="color")
     private Set<String> colors = new HashSet<>();
+
+    @ElementCollection(fetch=FetchType.EAGER)
+    @CollectionTable(name="product_color_images", joinColumns=@JoinColumn(name="product_id"))
+    @MapKeyColumn(name="color")
+    @Column(name="image_url", length=500)
+    private Map<String, String> colorImages = new HashMap<>();
 
     @ElementCollection(fetch=FetchType.EAGER)
     @CollectionTable(name="product_features", joinColumns=@JoinColumn(name="product_id"))

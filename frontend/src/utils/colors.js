@@ -5,6 +5,9 @@ const COLOR_NAMES = {
   '#FFFFFF': 'White',
   '#C8FF24': 'Neon green',
   '#5F6FD6': 'Cobalt blue',
+  '#E91E63': 'Magenta',
+  '#9DA6FF': 'Silver',
+  '#E2AFC7': 'Pink',
 }
 export function colorName(hex) {
   // Якщо на бекенді з'явиться новий колір без назви — показуємо нейтральне "Custom", а не HEX-код
