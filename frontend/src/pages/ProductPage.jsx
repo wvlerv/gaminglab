@@ -16,7 +16,7 @@ import styles from './ProductPage.module.css'
 
 const ALL_PLATFORMS = ['PC', 'PlayStation 5', 'Xbox Series X/S', 'Nintendo Switch']
 const LOW_STOCK_LIMIT = 5
-const COLOR_ORDER = ['#000000', '#FFFFFF', '#E91E63']
+const COLOR_ORDER = ['#000000', '#111111', '#FFFFFF', '#E91E63']
 
 export default function ProductPage() {
   const { id } = useParams() // /product/5 -> id = "5"
