@@ -10,7 +10,7 @@ import { useCart } from '../context/CartContext.jsx'
 import { useFavourites } from '../context/FavouritesContext.jsx'
 import { getProduct, getFrequentlyBoughtTogether } from '../api/products.js'
 import { assetUrl } from '../api/client.js'
-import { formatPrice, categoryLabel, categoryPlural } from '../utils/format.js'
+import { formatPrice, oldPrice, categoryLabel, categoryPlural } from '../utils/format.js'
 import { colorName } from '../utils/colors.js'
 import styles from './ProductPage.module.css'
 
@@ -126,7 +126,15 @@ function ProductDetails({ product, related }) {
           </div>
 
           <div className={styles.priceRow}>
-            <p className={styles.price}>{formatPrice(price)}</p>
+            <div className={styles.priceGroup}>
+              <p className={styles.price}>
+                {discountPercent > 0 && <span className="visually-hidden">Now </span>}
+                {formatPrice(price)}
+              </p>
+              {discountPercent > 0 && (
+                <p className={styles.oldPrice}><del><span className="visually-hidden">Was </span>{formatPrice(oldPrice(price, discountPercent))}</del></p>
+              )}
+            </div>
             <p className={!inStock ? styles.outOfStock : lowStock ? styles.lowStock : styles.inStock}>
               <span className={styles.dot} aria-hidden="true" />
               {!inStock ? 'Out of stock · back soon' : lowStock ? `Only ${stock} left · ships in 1–2 days` : 'In stock · ships in 1–2 days'}

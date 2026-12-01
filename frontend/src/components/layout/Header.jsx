@@ -112,7 +112,14 @@ export default function Header({ cartCount = 0, onCartClick, user }) {
                     <span className={`icon ${styles.chevron}`} aria-hidden="true">{isOpen ? 'expand_less' : 'expand_more'}</span>
                   </button>
 
-                  <div id={`menu-panel-${section.id}`} className={styles.mega} hidden={!isOpen}>
+                  {/* Клік по будь-якому посиланню в панелі закриває меню — навіть якщо адреса не змінилась
+                      (стан закриття за зміною адреси вище в цьому випадку не спрацює) */}
+                  <div
+                    id={`menu-panel-${section.id}`}
+                    className={styles.mega}
+                    hidden={!isOpen}
+                    onClick={(event) => { if (event.target.closest('a')) { setOpenSection(null); setMenuOpen(false) } }}
+                  >
                     <div className={`container ${styles.megaInner}`}>
                       {section.columns.map((column, index) => {
                         const columnKey = `${section.id}-${index}`

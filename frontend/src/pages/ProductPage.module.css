@@ -78,6 +78,16 @@
 .rating { margin-top: 16px; font-size: var(--body-m-size); line-height: 20px; color: var(--text-secondary); }
 
 .priceRow { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+/* Нова ціна й поруч закреслена стара (за базовою лінією тексту) */
+.priceGroup { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+.oldPrice {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 28px;
+  color: var(--text-tertiary);
+  text-decoration: line-through;
+}
 .price {
   font-family: var(--font-heading);
   font-weight: 700;
