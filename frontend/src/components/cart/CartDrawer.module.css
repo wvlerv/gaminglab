@@ -11,12 +11,17 @@
   border: 0;
   background: transparent;
   color: var(--text-primary);
+  /* Браузер за замовчуванням дає модальному <dialog> overflow: auto. Якщо під час анімації всередині нього щось
+     зсунуте за межі, з'являється смуга прокручування, а фокус на закритому елементі ще й прокручує вікно вбік */
+  overflow: hidden;
 }
 .drawer::backdrop { background: var(--overlay-scrim); }
-.drawer[open] .panel { animation: slide-in 0.25s ease-out; }
+/* Виїжджає саме ВІКНО (воно position: fixed і не створює прокручування сторінки), а не панель всередині нього:
+   так усередині нічого не виходить за межі вікна, тож немає ні смуги внизу, ні стрибків ліворуч/праворуч */
+.drawer[open] { animation: slide-in 0.25s ease-out; }
 @keyframes slide-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
 /* Користувачі, яким заважає анімація, вимикають її в ОС — поважаємо це налаштування */
-@media (prefers-reduced-motion: reduce) { .drawer[open] .panel { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .drawer[open] { animation: none; } }
 
 .panel {
   display: flex;

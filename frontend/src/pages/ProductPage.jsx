@@ -10,7 +10,7 @@ import { useCart } from '../context/CartContext.jsx'
 import { useFavourites } from '../context/FavouritesContext.jsx'
 import { getProduct, getFrequentlyBoughtTogether } from '../api/products.js'
 import { assetUrl } from '../api/client.js'
-import { formatPrice, categoryLabel } from '../utils/format.js'
+import { formatPrice, categoryLabel, categoryPlural } from '../utils/format.js'
 import { colorName } from '../utils/colors.js'
 import styles from './ProductPage.module.css'
 
@@ -89,7 +89,7 @@ function ProductDetails({ product, related }) {
         <ol>
           <li><Link to="/">Home</Link></li>
           <li><Link to="/catalog">All Gear</Link></li>
-          <li><Link to={`/catalog?category=${encodeURIComponent(category)}`}>{category}</Link></li>
+          <li><Link to={`/catalog?category=${encodeURIComponent(category)}`}>{categoryPlural(category)}</Link></li>
           <li aria-current="page">{name}</li>
         </ol>
       </nav>
