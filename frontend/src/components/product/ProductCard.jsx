@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { assetUrl } from '../../api/client.js'
-import { formatPrice, categoryLabel } from '../../utils/format.js'
+import { formatPrice, oldPrice, categoryLabel } from '../../utils/format.js'
 import styles from './ProductCard.module.css'
 import { useCart } from '../../context/CartContext.jsx'
 import { useFavourites } from '../../context/FavouritesContext.jsx'
@@ -29,9 +29,13 @@ export default function ProductCard({ product, onAddToCart, onToggleFavorite }) 
           ? <img src={assetUrl(imageUrl)} alt={name} className={styles.image} loading="lazy" />
           : <span className={`icon ${styles.placeholder}`} aria-hidden="true">image</span>}
 
-        {discountPercent > 0
-          ? <span className={`${styles.badge} ${styles.badgeDiscount}`}>-{discountPercent}%</span>
-          : isNew && <span className={styles.badge}>New</span>}
+        {/* Плашки "знижка" і "New" можуть бути в одного товару — показуємо обидві поруч */}
+        {(discountPercent > 0 || isNew) && (
+          <div className={styles.badges}>
+            {discountPercent > 0 && <span className={`${styles.badge} ${styles.badgeDiscount}`}>-{discountPercent}%</span>}
+            {isNew && <span className={styles.badge}>New</span>}
+          </div>
+        )}
 
       </div>
 
@@ -61,7 +65,16 @@ export default function ProductCard({ product, onAddToCart, onToggleFavorite }) 
         <p className={styles.description}>{description}</p>
 
         <div className={styles.footer}>
-          <span className={styles.price}>{formatPrice(price)}</span>
+          {/* Зі знижкою: зверху закреслена стара ціна, під нею нова. <del> + прихований текст, бо екранні читачі не озвучують закреслення */}
+          <div className={styles.priceBlock}>
+            {discountPercent > 0 && (
+              <del className={styles.oldPrice}><span className="visually-hidden">Was </span>{formatPrice(oldPrice(price, discountPercent))}</del>
+            )}
+            <span className={styles.price}>
+              {discountPercent > 0 && <span className="visually-hidden">Now </span>}
+              {formatPrice(price)}
+            </span>
+          </div>
           <button
             type="button"
             className={styles.cartButton}

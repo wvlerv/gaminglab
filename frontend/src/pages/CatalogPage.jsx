@@ -9,13 +9,15 @@ import Spinner from '../components/ui/Spinner.jsx'
 import { useApi } from '../hooks/useApi.js'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import { getFilters, getProducts } from '../api/products.js'
+import { categoryPlural } from '../utils/format.js'
 import styles from './CatalogPage.module.css'
 
-// Розділи меню -> фільтри бекенду (рішення команди: PC/Console — за платформою, Accessories — за категорією)
+// Розділи меню -> фільтри бекенду (рішення команди: PC/Console — за платформою, Accessories — за категорією,
+// без платформи: у Chair і Desk її немає). Категорії бекенду — Mat, Chair, Desk
 const SECTIONS = {
   pc: { title: 'PC Gear', fixed: { platform: ['PC'] } },
   console: { title: 'Console Gear', fixed: { platform: ['PlayStation 5', 'Xbox Series X/S', 'Nintendo Switch'] } },
-  accessories: { title: 'Accessories', fixed: { category: ['Accessories'] } },
+  accessories: { title: 'Accessories', fixed: { category: ['Mat', 'Chair', 'Desk'] } },
 }
 
 const PRICE_RANGES = [
@@ -35,9 +37,8 @@ const SORT_OPTIONS = [
 
 const PAGE_SIZE = 12
 const MULTI_KEYS = ['category', 'brand', 'platform', 'feature']
-// Підписи у фільтрі як у макеті (на бекенді категорія називається "Mouse", у макеті — "Mice")
-const OPTION_LABELS = { Mouse: 'Mice' }
-const toOptions = (values = []) => values.map((value) => ({ value, label: OPTION_LABELS[value] ?? value }))
+// Підписи категорій у фільтрі як у макеті (бекенд віддає однину: "Mouse", у макеті — "Mice"); решта значень — без змін
+const toOptions = (values = [], label = (value) => value) => values.map((value) => ({ value, label: label(value) }))
 
 export default function CatalogPage() {
   const { section } = useParams() // /catalog/:section -> 'pc' | 'console' | 'accessories'
@@ -113,7 +114,7 @@ export default function CatalogPage() {
 
   // "Таблетки" активних фільтрів над сіткою товарів
   const pills = [
-    ...MULTI_KEYS.flatMap((key) => selected[key].map((value) => ({ key, value, label: OPTION_LABELS[value] ?? value }))),
+    ...MULTI_KEYS.flatMap((key) => selected[key].map((value) => ({ key, value, label: key === 'category' ? categoryPlural(value) : value }))),
     ...(range ? [{ key: 'price', value: range.value, label: range.label }] : []),
   ]
   const removePill = (pill) => (pill.key === 'price' ? setPrice(pill.value) : toggleValue(pill.key, pill.value))
@@ -156,7 +157,7 @@ export default function CatalogPage() {
             {pills.length > 0 && <Button variant="link" className={styles.clearAll} onClick={clearAll}>Clear All</Button>}
           </div>
           {!current?.fixed.category && (
-            <FilterGroup title="Category" options={toOptions(filters?.categories)} selected={selected.category} onToggle={(v) => toggleValue('category', v)} />
+            <FilterGroup title="Category" options={toOptions(filters?.categories, categoryPlural)} selected={selected.category} onToggle={(v) => toggleValue('category', v)} />
           )}
           <FilterGroup title="Brand" options={toOptions(filters?.brands)} selected={selected.brand} onToggle={(v) => toggleValue('brand', v)} />
           {!current?.fixed.platform && (
