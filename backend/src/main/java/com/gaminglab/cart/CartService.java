@@ -147,9 +147,11 @@ public class CartService {
         var items = cart.getItems().stream()
             .map(item -> {
                 BigDecimal price = item.getProduct().getPrice();
+                String imageUrl = item.getProduct().getColorImages().get(item.getColor());
+                if (imageUrl == null) imageUrl = item.getProduct().getImageUrl();
                 return new CartDtos.CartItemResponse(
                     item.getId(), item.getProduct().getId(), item.getProduct().getName(),
-                    item.getProduct().getImageUrl(), item.getColor(), item.getQuantity(), price,
+                    imageUrl, item.getColor(), item.getQuantity(), price,
                     price.multiply(BigDecimal.valueOf(item.getQuantity())));
             }).toList();
         BigDecimal subtotal = items.stream().map(CartDtos.CartItemResponse::lineTotal)

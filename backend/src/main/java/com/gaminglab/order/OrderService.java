@@ -188,10 +188,14 @@ public class OrderService {
     }
 
     private OrderDtos.OrderResponse toResponse(CustomerOrder order) {
-        var items = order.getItems().stream().map(item -> new OrderDtos.OrderItemResponse(
-            item.getProduct().getId(), item.getProduct().getName(), item.getProduct().getImageUrl(),
-            item.getColor(), item.getQuantity(), item.getUnitPrice(), item.getLineTotal()
-        )).toList();
+        var items = order.getItems().stream().map(item -> {
+            String imageUrl = item.getProduct().getColorImages().get(item.getColor());
+            if (imageUrl == null) imageUrl = item.getProduct().getImageUrl();
+            return new OrderDtos.OrderItemResponse(
+                item.getProduct().getId(), item.getProduct().getName(), imageUrl,
+                item.getColor(), item.getQuantity(), item.getUnitPrice(), item.getLineTotal()
+            );
+        }).toList();
         return new OrderDtos.OrderResponse(order.getId(), order.getOrderNumber(), order.getStatus(),
             order.getPaymentMethod(), order.getSubtotal(), order.getShippingCost(), order.getTotal(),
             order.getCarrier().name(), order.getDeliveryMethod().name(), order.getDeliveryPoint(),
